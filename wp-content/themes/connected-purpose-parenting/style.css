@@ -65,37 +65,3 @@ h1, h2, h3, h4, h5, h6 {
     margin-block-start: 0.75rem;
 }
 
-/*
- * Eyebrow style for paragraphs and headings (registered in inc/block-styles.php).
- * Color comes from the block, so the rule matches it on light or dark sections.
- * :is(p, h1…h6) lifts specificity above the theme's heading styles.
- */
-:is(p, h1, h2, h3, h4, h5, h6).is-style-eyebrow {
-    font-family: var(--wp--preset--font-family--dm-sans);
-    font-size: var(--wp--preset--font-size--small);
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    line-height: 1.4;
-    text-transform: uppercase;
-}
-
-:is(p, h1, h2, h3, h4, h5, h6).is-style-eyebrow::after {
-    content: "";
-    display: block;
-    width: 2.5rem;
-    height: 2px;
-    margin-block-start: 1.25rem;
-    background: currentColor;
-}
-
-:is(p, h1, h2, h3, h4, h5, h6).is-style-eyebrow.has-text-align-center::after {
-    margin-inline: auto;
-}
-
-:is(p, h1, h2, h3, h4, h5, h6).is-style-eyebrow.has-text-align-right::after {
-    margin-inline-start: auto;
-}
-
-:root :where(.is-layout-flow, .is-layout-constrained) > .is-style-eyebrow + * {
-    margin-block-start: 1.5rem;
-}
