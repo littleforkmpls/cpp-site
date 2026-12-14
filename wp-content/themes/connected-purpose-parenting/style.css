@@ -55,8 +55,42 @@ h1, h2, h3, h4, h5, h6 {
 
 /*
  * Headings: more space above than below.
- * Skipped when a heading opens its container or directly follows another heading.
+ * Skipped when a heading opens its container, or follows another heading or an eyebrow.
  */
-:root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3, h4, h5, h6):not(:first-child, :is(h1, h2, h3, h4, h5, h6) + *) {
+:root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3, h4, h5, h6):not(:first-child, :is(h1, h2, h3, h4, h5, h6, .is-style-eyebrow) + *) {
     margin-block-start: 2.25rem;
+}
+
+:root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3, h4, h5, h6, .is-style-eyebrow) + * {
+    margin-block-start: 0.75rem;
+}
+
+/*
+ * Eyebrow paragraph style (registered in inc/block-styles.php).
+ * Color comes from the block, so the rule matches it on light or dark sections.
+ */
+.is-style-eyebrow {
+    font-family: var(--wp--preset--font-family--dm-sans);
+    font-size: var(--wp--preset--font-size--small);
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.is-style-eyebrow::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin-block-start: 0.75rem;
+    background: currentColor;
+}
+
+.is-style-eyebrow.has-text-align-center::after {
+    margin-inline: auto;
+}
+
+.is-style-eyebrow.has-text-align-right::after {
+    margin-inline-start: auto;
 }
