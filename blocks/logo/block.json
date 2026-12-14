@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/logo",
+  "version": "1.0.0",
+  "title": "CPP Logo",
+  "category": "cpp",
+  "icon": "format-image",
+  "description": "The site logo as an inline SVG, colored from the palette.",
+  "attributes": {
+    "mediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "width": {
+      "type": "number",
+      "default": 200
+    },
+    "isLink": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": false,
+      "link": false
+    }
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}

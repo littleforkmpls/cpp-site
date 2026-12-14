@@ -1,0 +1,14 @@
+.cpp-logo {
+    line-height: 0;
+}
+
+.cpp-logo__link {
+    display: inline-block;
+    color: inherit;
+}
+
+.cpp-logo__svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
