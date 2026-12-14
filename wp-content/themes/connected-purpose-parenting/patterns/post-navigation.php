@@ -7,7 +7,6 @@
  * Block Types: core/post-navigation-link
  *
  * @package WordPress
- * @subpackage Twenty_Twenty_Five
  * @since Connected Purpose Parenting 1.0
  */
 

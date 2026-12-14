@@ -7,7 +7,6 @@
  * Description: A list of posts, 1 column, with featured image and post date.
  *
  * @package WordPress
- * @subpackage Twenty_Twenty_Five
  * @since Connected Purpose Parenting 1.0
  */
 
