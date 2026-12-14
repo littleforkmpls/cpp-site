@@ -11,12 +11,12 @@
 
 if (!function_exists('connected_purpose_parenting_editor_style')) :
     /**
-    * Enqueues editor-style.css in the editors.
-    *
-    * @since Connected Purpose Parenting 1.0
-    *
-    * @return void
-    */
+     * Enqueues editor-style.css in the editors.
+     *
+     * @since Connected Purpose Parenting 1.0
+     *
+     * @return void
+     */
     function connected_purpose_parenting_editor_style()
     {
         add_editor_style('assets/css/editor-style.css');
@@ -26,12 +26,12 @@ add_action('after_setup_theme', 'connected_purpose_parenting_editor_style');
 
 if (!function_exists('connected_purpose_parenting_enqueue_styles')) :
     /**
-    * Enqueues the theme stylesheet on the front.
-    *
-    * @since Connected Purpose Parenting 1.0
-    *
-    * @return void
-    */
+     * Enqueues the theme stylesheet on the front.
+     *
+     * @since Connected Purpose Parenting 1.0
+     *
+     * @return void
+     */
     function connected_purpose_parenting_enqueue_styles()
     {
         $suffix = SCRIPT_DEBUG ? '' : '.min';
@@ -54,12 +54,12 @@ add_action('wp_enqueue_scripts', 'connected_purpose_parenting_enqueue_styles');
 
 if (!function_exists('connected_purpose_parenting_block_styles')) :
     /**
-    * Registers custom block styles.
-    *
-    * @since Connected Purpose Parenting 1.0
-    *
-    * @return void
-    */
+     * Registers custom block styles.
+     *
+     * @since Connected Purpose Parenting 1.0
+     *
+     * @return void
+     */
     function connected_purpose_parenting_block_styles()
     {
         register_block_style(
