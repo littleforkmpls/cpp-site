@@ -9,6 +9,7 @@ add_action('init', function () {
     register_nav_menus([
         'cpp-primary' => 'Main navigation',
         'cpp-social'  => 'Social links',
+        'cpp-footer'  => 'Footer links',
     ]);
 });
 

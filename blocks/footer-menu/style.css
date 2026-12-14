@@ -1,0 +1,52 @@
+.cpp-footer-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 2.5rem 3rem;
+}
+
+.cpp-footer-menu__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cpp-footer-menu__list li + li {
+    margin-top: 0.75rem;
+}
+
+.cpp-footer-menu__list--headings li + li {
+    margin-top: 1.25rem;
+}
+
+.cpp-footer-menu__heading {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    font-family: var(--wp--preset--font-family--cormorant-garamond, 'Cormorant Garamond', serif);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cpp-footer-menu__list--headings .cpp-footer-menu__heading {
+    margin-bottom: 0;
+}
+
+.cpp-footer-menu__link {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.cpp-footer-menu a:hover,
+.cpp-footer-menu a[aria-current="page"] {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Editor: render only, no clicking through */
+.editor-styles-wrapper .cpp-footer-menu a {
+    pointer-events: none;
+}
