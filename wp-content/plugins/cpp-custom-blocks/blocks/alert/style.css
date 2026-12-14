@@ -16,7 +16,7 @@
 
 .cpp-alert a {
     margin-left: 0.5em;
-    color: inherit;
+    color: var(--wp--preset--color--accent-2);
     text-decoration: underline;
     text-underline-offset: 0.25em;
     white-space: nowrap;
