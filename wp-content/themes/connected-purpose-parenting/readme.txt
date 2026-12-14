@@ -16,5 +16,5 @@ Connected Purpose Parenting is based on Twenty Twenty-Five,
 
 == Resources ==
 
-Cormorant Garamond, Christian Thalmann, SIL Open Font License 1.1
+Lora, Cyreal (Olga Karpushina), SIL Open Font License 1.1
 DM Sans, Colophon Foundry, SIL Open Font License 1.1
