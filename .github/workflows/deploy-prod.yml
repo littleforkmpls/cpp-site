@@ -57,7 +57,7 @@ jobs:
 
       - name: Minify Theme CSS
         working-directory: ${{ env.THEME_LOCAL_PATH }}
-        run: npx --yes lightningcss-cli@1.0.0-alpha.72 --minify style.css -o style.min.css
+        run: npx --yes lightningcss-cli@1.33.0 --minify style.css -o style.min.css
 
       - name: Deploy Theme
         uses: wpengine/github-action-wpe-site-deploy@v3
