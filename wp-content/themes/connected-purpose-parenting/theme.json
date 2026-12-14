@@ -259,18 +259,16 @@
 				}
 			},
 			"core/button": {
-				":hover": {
-					"color": {
-						"background": "var(--wp--preset--color--accent-3)"
-					}
-				},
 				"border": {
+					"color": "transparent",
 					"radius": {
 						"bottomLeft": "0px",
 						"bottomRight": "0px",
 						"topLeft": "0px",
 						"topRight": "0px"
-					}
+					},
+					"style": "solid",
+					"width": "1px"
 				},
 				"spacing": {
 					"padding": {
@@ -292,10 +290,10 @@
 						"css": ".wp-block-button__link:not(.has-background):hover {background-color:color-mix(in srgb, var(--wp--preset--color--contrast) 5%, transparent);}",
 						"spacing": {
 							"padding": {
-								"bottom": "calc(1rem - 1px)",
-								"left": "calc(2.25rem - 1px)",
-								"right": "calc(2.25rem - 1px)",
-								"top": "calc(1rem - 1px)"
+								"bottom": "12px",
+								"left": "22px",
+								"right": "22px",
+								"top": "12px"
 							}
 						}
 					}
