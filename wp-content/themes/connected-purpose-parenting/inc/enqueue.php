@@ -19,7 +19,7 @@ if (!function_exists('connected_purpose_parenting_editor_style')) :
      */
     function connected_purpose_parenting_editor_style()
     {
-        add_editor_style('assets/css/editor-style.css');
+        add_editor_style(['assets/css/editor-style.css', 'style.css']);
     }
 endif;
 add_action('after_setup_theme', 'connected_purpose_parenting_editor_style');
