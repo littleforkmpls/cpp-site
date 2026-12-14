@@ -725,35 +725,41 @@
 			},
 			"h1": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--xx-large)"
+					"fontSize": "var(--wp--preset--font-size--xxx-large)",
+					"lineHeight": "1.15"
 				}
 			},
 			"h2": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--x-large)"
+					"fontSize": "var(--wp--preset--font-size--xx-large)",
+					"lineHeight": "1.2"
 				}
 			},
 			"h3": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--large)"
+					"fontSize": "var(--wp--preset--font-size--x-large)",
+					"lineHeight": "1.25"
 				}
 			},
 			"h4": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--medium)"
+					"fontSize": "var(--wp--preset--font-size--large)",
+					"lineHeight": "1.3"
 				}
 			},
 			"h5": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--small)",
-					"letterSpacing": "0.5px"
+					"fontSize": "var(--wp--preset--font-size--medium)",
+					"lineHeight": "1.4"
 				}
 			},
 			"h6": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--small)",
-					"fontWeight": "700",
-					"letterSpacing": "1.4px",
+					"fontFamily": "var(--wp--preset--font-family--dm-sans)",
+					"fontSize": "0.8125rem",
+					"fontWeight": "500",
+					"letterSpacing": "1.5px",
+					"lineHeight": "1.4",
 					"textTransform": "uppercase"
 				}
 			},
