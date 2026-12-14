@@ -1,17 +1,15 @@
 /*
 Theme Name: Connected Purpose Parenting
-Theme URI:
 Author: Little Fork
-Author URI:
-Description: A custom theme developed for Sovady Huston and Connected Purpose Parenting.
-Requires at least: 7.1
-Tested up to: 7.1
-Requires PHP: 7.2
-Version: 1.0
+Description: Custom block theme for Connected Purpose Parenting (Sovady Huston).
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 8.2
+Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: connected-purpose-parenting
-Tags: one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, accessibility-ready, blog, portfolio, news
+*/
 
 /*
  * IMPORTANT: This file is only served on the frontend when `SCRIPT_DEBUG` is enabled;
