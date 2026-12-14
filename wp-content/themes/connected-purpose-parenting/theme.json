@@ -766,8 +766,8 @@
       },
       "link": {
         ":hover": {
-          "typography": {
-            "textDecoration": "none"
+          "color": {
+            "text": "color-mix(in srgb, var(--wp--preset--color--contrast) 70%, var(--wp--preset--color--base))"
           }
         },
         "color": {
