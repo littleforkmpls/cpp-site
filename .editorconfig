@@ -25,3 +25,10 @@ indent_size = 2
 trim_trailing_whitespace = false
 indent_style = space
 indent_size = 2
+
+# Match "Create Block Theme" output
+[wp-content/themes/connected-purpose-parenting/theme.json]
+indent_style = tab
+indent_size = tab
+tab_width = 4
+insert_final_newline = false
