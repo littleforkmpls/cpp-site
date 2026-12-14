@@ -29,8 +29,12 @@ a {
  * Progressive enhancement to reduce widows and orphans
  * https://github.com/WordPress/gutenberg/issues/55190
  */
-h1, h2, h3, h4, h5, h6, blockquote, caption, figcaption, p {
+blockquote, caption, figcaption, p {
     text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
 }
 
 /*
@@ -54,11 +58,11 @@ h1, h2, h3, h4, h5, h6, blockquote, caption, figcaption, p {
  * Skipped when a heading opens its container or directly follows another heading.
  */
 :root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3):not(:first-child, :is(h1, h2, h3, h4, h5, h6) + *) {
-    margin-block-start: 1.75em;
+    margin-block-start: 1.5em;
 }
 
 :root :where(.is-layout-flow, .is-layout-constrained) > :is(h4, h5, h6):not(:first-child, :is(h1, h2, h3, h4, h5, h6) + *) {
-    margin-block-start: 1.5em;
+    margin-block-start: 1.25em;
 }
 
 :root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3, h4, h5, h6) + * {
