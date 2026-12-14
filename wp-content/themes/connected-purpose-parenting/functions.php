@@ -17,8 +17,9 @@ if (!function_exists('connected_purpose_parenting_editor_style')) :
     *
     * @return void
     */
-    function connected_purpose_parenting_editor_style() {
-        add_editor_style( 'assets/css/editor-style.css' );
+    function connected_purpose_parenting_editor_style()
+    {
+        add_editor_style('assets/css/editor-style.css');
     }
 endif;
 add_action('after_setup_theme', 'connected_purpose_parenting_editor_style');
@@ -31,7 +32,8 @@ if (!function_exists('connected_purpose_parenting_enqueue_styles')) :
     *
     * @return void
     */
-    function connected_purpose_parenting_enqueue_styles() {
+    function connected_purpose_parenting_enqueue_styles()
+    {
         $suffix = SCRIPT_DEBUG ? '' : '.min';
         $src    = 'style' . $suffix . '.css';
 
@@ -58,7 +60,8 @@ if (!function_exists('connected_purpose_parenting_block_styles')) :
     *
     * @return void
     */
-    function connected_purpose_parenting_block_styles() {
+    function connected_purpose_parenting_block_styles()
+    {
         register_block_style(
             'core/list',
             array(
