@@ -14,6 +14,7 @@
 
     <rule ref="PSR12">
         <exclude name="PSR1.Files.SideEffects"/>
+        <exclude name="Generic.WhiteSpace.ScopeIndent"/>
     </rule>
 
     <rule ref="Generic.Files.LineLength">
