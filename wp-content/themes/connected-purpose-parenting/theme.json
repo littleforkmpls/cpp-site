@@ -287,7 +287,7 @@
 							"color": "currentColor",
 							"width": "1px"
 						},
-						"css": ".wp-block-button__link:not(.has-background):hover {background-color:color-mix(in srgb, var(--wp--preset--color--contrast) 5%, transparent);}",
+						"css": ".wp-block-button__link:not(.has-background):hover {background-color:color-mix(in srgb, currentColor 12%, transparent);color:inherit;}",
 						"spacing": {
 							"padding": {
 								"bottom": "12px",
@@ -677,12 +677,9 @@
 					}
 				},
 				":hover": {
-					"border": {
-						"color": "transparent"
-					},
 					"color": {
-						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
-						"text": "var(--wp--preset--color--base)"
+						"background": "color-mix(in srgb, var(--wp--preset--color--accent-2) 85%, var(--wp--preset--color--contrast))",
+						"text": "var(--wp--preset--color--contrast)"
 					}
 				},
 				"color": {
