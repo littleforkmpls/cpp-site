@@ -48,3 +48,19 @@ h1, h2, h3, h4, h5, h6, blockquote, caption, figcaption, p {
 :where(pre) {
     overflow-x: auto;
 }
+
+/*
+ * Headings: more space above than below.
+ * Skipped when a heading opens its container or directly follows another heading.
+ */
+:root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3):not(:first-child, :is(h1, h2, h3, h4, h5, h6) + *) {
+    margin-block-start: 1.75em;
+}
+
+:root :where(.is-layout-flow, .is-layout-constrained) > :is(h4, h5, h6):not(:first-child, :is(h1, h2, h3, h4, h5, h6) + *) {
+    margin-block-start: 1.5em;
+}
+
+:root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3, h4, h5, h6) + * {
+    margin-block-start: 0.75rem;
+}
