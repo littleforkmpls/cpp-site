@@ -57,7 +57,7 @@ h1, h2, h3, h4, h5, h6 {
  * Headings: more space above than below.
  * Skipped when a heading opens its container, or follows another heading or an eyebrow.
  */
-:root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3, h4, h5, h6):not(:first-child, :is(h1, h2, h3, h4, h5, h6, .is-style-eyebrow) + *) {
+:root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3, h4, h5, h6):not(:first-child, .wp-block-cpp-eyebrow, :is(h1, h2, h3, h4, h5, h6, .wp-block-cpp-eyebrow) + *) {
     margin-block-start: 2.25rem;
 }
 
