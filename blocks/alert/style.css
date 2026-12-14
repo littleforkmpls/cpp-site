@@ -1,7 +1,7 @@
 .cpp-alert {
     box-sizing: border-box;
     padding: 0.7rem var(--wp--style--root--padding-right, 1.5rem) 0.7rem var(--wp--style--root--padding-left, 1.5rem);
-    background: var(--wp--preset--color--accent-3);
+    background: var(--wp--preset--color--accent-1);
     color: var(--wp--preset--color--base);
     text-align: center;
 }
