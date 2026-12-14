@@ -118,61 +118,6 @@
         {
           "fontFace": [
             {
-              "fontFamily": "\"Cormorant Garamond\"",
-              "fontStyle": "normal",
-              "fontWeight": "300",
-              "src": [
-                "file:./assets/fonts/cormorant-garamond/cormorant-garamond-300-normal.woff2"
-              ]
-            },
-            {
-              "fontFamily": "\"Cormorant Garamond\"",
-              "fontStyle": "normal",
-              "fontWeight": "400",
-              "src": [
-                "file:./assets/fonts/cormorant-garamond/cormorant-garamond-400-normal.woff2"
-              ]
-            },
-            {
-              "fontFamily": "\"Cormorant Garamond\"",
-              "fontStyle": "normal",
-              "fontWeight": "600",
-              "src": [
-                "file:./assets/fonts/cormorant-garamond/cormorant-garamond-600-normal.woff2"
-              ]
-            },
-            {
-              "fontFamily": "\"Cormorant Garamond\"",
-              "fontStyle": "italic",
-              "fontWeight": "300",
-              "src": [
-                "file:./assets/fonts/cormorant-garamond/cormorant-garamond-300-italic.woff2"
-              ]
-            },
-            {
-              "fontFamily": "\"Cormorant Garamond\"",
-              "fontStyle": "italic",
-              "fontWeight": "400",
-              "src": [
-                "file:./assets/fonts/cormorant-garamond/cormorant-garamond-400-italic.woff2"
-              ]
-            },
-            {
-              "fontFamily": "\"Cormorant Garamond\"",
-              "fontStyle": "italic",
-              "fontWeight": "600",
-              "src": [
-                "file:./assets/fonts/cormorant-garamond/cormorant-garamond-600-italic.woff2"
-              ]
-            }
-          ],
-          "fontFamily": "\"Cormorant Garamond\", serif",
-          "name": "Cormorant Garamond",
-          "slug": "cormorant-garamond"
-        },
-        {
-          "fontFace": [
-            {
               "fontFamily": "\"DM Sans\"",
               "fontStyle": "normal",
               "fontWeight": "400",
