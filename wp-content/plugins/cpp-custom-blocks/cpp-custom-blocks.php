@@ -4,8 +4,8 @@
  * Plugin Name: CPP Custom Blocks
  * Description: Custom blocks and site options for Connected Purpose Parenting.
  * Version:     1.1.0
- * Requires at least: 6.5
- * Requires PHP: 7.4
+ * Requires at least: 7.2
+ * Requires PHP: 8.4
  * Author:      Little Fork
  */
 
