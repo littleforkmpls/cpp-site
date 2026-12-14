@@ -36,7 +36,7 @@ if (!function_exists('connected_purpose_parenting_block_styles')) :
         );
 
         register_block_style(
-            'core/paragraph',
+            array('core/paragraph', 'core/heading'),
             array(
                 'name'  => 'eyebrow',
                 'label' => __('Eyebrow', 'connected-purpose-parenting'),
