@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/eyebrow",
+  "version": "1.0.0",
+  "title": "CPP Eyebrow",
+  "category": "cpp",
+  "icon": "minus",
+  "description": "A short uppercase label with a rule underneath. Pick the HTML tag for SEO.",
+  "attributes": {
+    "content": {
+      "type": "string",
+      "source": "html",
+      "selector": ".wp-block-cpp-eyebrow"
+    },
+    "level": {
+      "type": "string",
+      "enum": ["p", "h1", "h2", "h3", "h4", "h5", "h6"],
+      "default": "p"
+    },
+    "textAlign": {
+      "type": "string"
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": false,
+      "link": false
+    }
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css"
+}

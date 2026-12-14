@@ -1,0 +1,35 @@
+/*
+ * CPP Eyebrow
+ * :is(p, h1…h6) lifts specificity above the theme's heading styles,
+ * so an h1 eyebrow still looks like an eyebrow.
+ */
+:is(p, h1, h2, h3, h4, h5, h6).wp-block-cpp-eyebrow {
+    font-family: var(--wp--preset--font-family--dm-sans);
+    font-size: var(--wp--preset--font-size--small);
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+:is(p, h1, h2, h3, h4, h5, h6).wp-block-cpp-eyebrow::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin-block-start: 1.25rem;
+    background: currentColor;
+}
+
+:is(p, h1, h2, h3, h4, h5, h6).wp-block-cpp-eyebrow.has-text-align-center::after {
+    margin-inline: auto;
+}
+
+:is(p, h1, h2, h3, h4, h5, h6).wp-block-cpp-eyebrow.has-text-align-right::after {
+    margin-inline-start: auto;
+}
+
+/* Space between the rule and whatever follows (usually the headline) */
+:root :where(.is-layout-flow, .is-layout-constrained) > .wp-block-cpp-eyebrow + * {
+    margin-block-start: 1.5rem;
+}

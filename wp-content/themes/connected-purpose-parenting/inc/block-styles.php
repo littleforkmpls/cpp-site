@@ -34,14 +34,6 @@ if (!function_exists('connected_purpose_parenting_block_styles')) :
                 }',
             )
         );
-
-        register_block_style(
-            array('core/paragraph', 'core/heading'),
-            array(
-                'name'  => 'eyebrow',
-                'label' => __('Eyebrow', 'connected-purpose-parenting'),
-            )
-        );
     }
 endif;
 add_action('init', 'connected_purpose_parenting_block_styles');
