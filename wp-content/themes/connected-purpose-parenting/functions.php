@@ -34,14 +34,13 @@ if (!function_exists('connected_purpose_parenting_enqueue_styles')) :
      */
     function connected_purpose_parenting_enqueue_styles()
     {
-        $suffix = SCRIPT_DEBUG ? '' : '.min';
-        $src    = 'style' . $suffix . '.css';
+        $src = 'style.css';
 
         wp_enqueue_style(
             'connected-purpose-parenting-style',
             get_parent_theme_file_uri($src),
             array(),
-            wp_get_theme()->get('Version')
+            filemtime(get_parent_theme_file_path($src))
         );
         wp_style_add_data(
             'connected-purpose-parenting-style',
