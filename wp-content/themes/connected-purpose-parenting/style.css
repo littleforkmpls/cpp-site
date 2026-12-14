@@ -65,3 +65,10 @@ h1, h2, h3, h4, h5, h6 {
     margin-block-start: 0.75rem;
 }
 
+/* Soft hover transitions for links and buttons, skipped for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+    a,
+    .wp-element-button {
+        transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+}
