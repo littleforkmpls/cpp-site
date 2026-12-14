@@ -34,7 +34,7 @@ if (!function_exists('connected_purpose_parenting_enqueue_styles')) :
      */
     function connected_purpose_parenting_enqueue_styles()
     {
-        $src = 'style.css';
+        $src = file_exists(get_parent_theme_file_path('style.min.css')) ? 'style.min.css' : 'style.css';
 
         wp_enqueue_style(
             'connected-purpose-parenting-style',

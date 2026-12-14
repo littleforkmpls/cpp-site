@@ -1,3 +1,6 @@
+# Build Artifacts
+wp-content/themes/connected-purpose-parenting/style.min.css
+
 # Ignore specific files
 .env
 auth.json
