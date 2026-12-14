@@ -21,7 +21,7 @@
 .cpp-footer-menu__heading {
     display: inline-block;
     margin-bottom: 1.25rem;
-    font-family: var(--wp--preset--font-family--cormorant-garamond, 'Cormorant Garamond', serif);
+    font-family: var(--wp--preset--font-family--lora, 'Lora', serif);
     font-size: 1.5rem;
     line-height: 1.1;
     color: inherit;
