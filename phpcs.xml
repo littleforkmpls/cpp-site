@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<ruleset name="PHPCS Rules">
+    <description>PHP CS rules for the CPP theme and plugin</description>
+
+    <file>wp-content/themes/connected-purpose-parenting</file>
+    <file>wp-content/plugins/cpp-custom-blocks</file>
+
+    <exclude-pattern>*/patterns/*</exclude-pattern>
+    <exclude-pattern>*/render.php</exclude-pattern>
+
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="ps"/>
+
+    <rule ref="PSR12">
+        <exclude name="PSR1.Files.SideEffects"/>
+    </rule>
+
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="200"/>
+            <property name="absoluteLineLimit" value="0"/>
+        </properties>
+    </rule>
+</ruleset>
