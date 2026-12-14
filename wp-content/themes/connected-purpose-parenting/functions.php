@@ -9,20 +9,6 @@
  * @since Connected Purpose Parenting 1.0
  */
 
-if ( ! function_exists( 'connected_purpose_parenting_post_format_setup' ) ) :
-	/**
-	 * Adds theme support for post formats.
-	 *
-	 * @since Connected Purpose Parenting 1.0
-	 *
-	 * @return void
-	 */
-	function connected_purpose_parenting_post_format_setup() {
-		add_theme_support( 'post-formats', array( 'aside', 'audio', 'chat', 'gallery', 'image', 'link', 'quote', 'status', 'video' ) );
-	}
-endif;
-add_action( 'after_setup_theme', 'connected_purpose_parenting_post_format_setup' );
-
 if ( ! function_exists( 'connected_purpose_parenting_editor_style' ) ) :
 	/**
 	 * Enqueues editor-style.css in the editors.
