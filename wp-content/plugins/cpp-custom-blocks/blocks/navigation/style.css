@@ -241,9 +241,10 @@
     outline: none;
 }
 
-.cpp-nav__logo {
+.cpp-nav__logo,
+.cpp-nav__logo:hover {
     display: block;
-    color: var(--wp--preset--color--accent-1);
+    color: var(--wp--preset--color--contrast);
 }
 
 .cpp-nav__logo .cpp-logo__svg {

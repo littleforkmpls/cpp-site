@@ -2,7 +2,8 @@
     line-height: 0;
 }
 
-.cpp-logo__link {
+.cpp-logo__link,
+.cpp-logo__link:hover {
     display: inline-block;
     color: inherit;
 }
