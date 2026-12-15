@@ -156,3 +156,7 @@ caption {
     font-size: var(--wp--preset--font-size--small);
     text-align: left;
 }
+
+.wp-block-table {
+    overflow-x: auto; /* Scroll sideways only when a table can't fit */
+}
