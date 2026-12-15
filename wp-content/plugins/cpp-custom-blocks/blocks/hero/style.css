@@ -72,6 +72,7 @@
     grid-column: 2;
     align-self: center;
     padding-block: var(--wp--preset--spacing--70);
+    max-width: 40rem;
 }
 
 /* Photo on the right: mirror the photo, the fade, and the text column */
