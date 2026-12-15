@@ -156,6 +156,11 @@ caption {
     overflow-x: auto; /* Scroll sideways only when a table can't fit */
 }
 
+/* Separator: equal space above and below */
+:root :where(.is-layout-flow, .is-layout-constrained) > hr.wp-block-separator {
+    margin-block: 2.25rem;
+}
+
 /* Random Elemental adjustments */
 address {
     font-style: normal;
