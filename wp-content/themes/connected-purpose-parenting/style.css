@@ -83,6 +83,15 @@ samp {
     font-size: 0.9em;
 }
 
-.wp-block-preformatted {
-    font-size: var(--wp--preset--font-size--small);
+/* Inline code as a small chip */
+:not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background-color: var(--wp--preset--color--accent-3);
+    color: var(--wp--preset--color--contrast);
+}
+
+/* Variables read as placeholders */
+var {
+    font-style: italic;
 }
