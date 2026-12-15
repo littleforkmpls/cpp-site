@@ -33,7 +33,9 @@ $cppDrawerId = wp_unique_id('cpp-nav-drawer-');
 
     <div class="cpp-nav__drawer" id="<?php echo esc_attr($cppDrawerId); ?>" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1">
         <div class="cpp-nav__drawer-head">
-            <?php echo get_custom_logo(); ?>
+            <a class="cpp-nav__logo" href="<?php echo esc_url(home_url('/')); ?>" rel="home" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>">
+                <?php echo cpp_logo_svg(cpp_logo_attachment_id(), 150); ?>
+            </a>
             <button type="button" class="cpp-nav__close" data-cpp-nav-close>
                 <span class="cpp-nav__sr">Close menu</span>
                 <?php echo cpp_blocks_icon('close'); ?>

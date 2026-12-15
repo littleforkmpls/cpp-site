@@ -241,13 +241,13 @@
     outline: none;
 }
 
-.cpp-nav__drawer-head .custom-logo-link {
+.cpp-nav__logo {
     display: block;
+    color: var(--wp--preset--color--accent-1);
 }
 
-.cpp-nav__drawer-head .custom-logo {
+.cpp-nav__logo .cpp-logo__svg {
     display: block;
-    width: 150px;
     height: auto;
 }
 
