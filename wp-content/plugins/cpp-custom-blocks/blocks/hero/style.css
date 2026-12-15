@@ -41,8 +41,7 @@
 }
 
 /*
- * The far edge only fades once the photo stops short of the browser edge
- * (1550px and up, below).
+ * The far edge only fades once the photo stops short of the browser edge.
  */
 .cpp-hero__img {
     --cpp-hero-edge-fade: 0px;
