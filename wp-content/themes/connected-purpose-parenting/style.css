@@ -118,3 +118,41 @@ dd {
 address {
     font-style: normal;
 }
+
+/* Tables Default Setup */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+:is(table, .wp-block-table table) :is(th, td) {
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    text-align: left;
+    vertical-align: top;
+}
+
+:is(table, .wp-block-table table) :is(th, td):first-child {
+    padding-inline-start: 0;
+}
+
+:is(table, .wp-block-table table) :is(th, td):last-child {
+    padding-inline-end: 0;
+}
+
+:is(table, .wp-block-table table) thead {
+    border-bottom: 0;
+}
+
+:is(table, .wp-block-table table) thead th {
+    border-bottom: 2px solid currentColor;
+}
+
+caption {
+    caption-side: bottom;
+    padding-top: 8px;
+    color: var(--wp--preset--color--accent-4);
+    font-size: var(--wp--preset--font-size--small);
+    text-align: left;
+}
