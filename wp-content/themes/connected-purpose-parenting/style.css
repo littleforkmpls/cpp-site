@@ -96,9 +96,14 @@ var {
     font-style: italic;
 }
 
-/* Lists: tight items, shallow indent */
+/* Lists: light space between items, shallow indent */
 .wp-block-list {
     padding-inline-start: 1.7rem;
+}
+
+:is(li, dd) + :is(li, dd),
+li > :is(ul, ol) {
+    margin-block-start: 0.25rem;
 }
 
 dt {
