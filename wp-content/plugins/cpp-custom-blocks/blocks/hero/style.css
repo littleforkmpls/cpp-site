@@ -62,8 +62,12 @@
 }
 
 @media (min-width: 1550px) {
-    .cpp-hero__content {
+    .cpp-hero--media-left .cpp-hero__content {
         padding-left: 50px;
+    }
+
+    .cpp-hero--media-right .cpp-hero__content {
+        padding-right: 50px;
     }
 
     .cpp-hero__img {
