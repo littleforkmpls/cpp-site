@@ -557,7 +557,7 @@
 				},
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--lora)",
-					"fontSize": "var(--wp--preset--font-size--xx-large)",
+					"fontSize": "var(--wp--preset--font-size--x-large)",
 					"fontStyle": "italic",
 					"fontWeight": "400",
 					"lineHeight": "1.3"
