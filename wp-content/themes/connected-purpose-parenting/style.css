@@ -101,8 +101,9 @@ var {
     padding-inline-start: 1.7rem;
 }
 
-:is(li, dd) + :is(li, dd),
-li > :is(ul, ol) {
+.wp-block-list > li + li,
+.wp-block-list li > :is(ul, ol),
+dd + dd {
     margin-block-start: 0.25rem;
 }
 
