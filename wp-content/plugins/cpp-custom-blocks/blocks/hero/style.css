@@ -129,6 +129,6 @@
 
     .wp-block-cpp-hero .cpp-hero__content {
         grid-column: 1;
-        padding-block: 0 var(--wp--preset--spacing--70);
+        padding-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--70);
     }
 }
