@@ -45,12 +45,10 @@ h1, h2, h3, h4, h5, h6 {
     display: block;
 }
 
-/*
- * Prevents unnecessary scrollbars while handling long lines of preformatted text.
- * https://core.trac.wordpress.org/ticket/63875
- */
+/* Wrap long lines in preformatted text instead of scrolling */
 :where(pre) {
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /*
