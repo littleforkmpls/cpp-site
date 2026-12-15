@@ -113,3 +113,8 @@ dt {
 dd {
     margin-inline-start: 1.7rem;
 }
+
+/* Elemental adjustments */
+address {
+    font-style: normal;
+}
