@@ -72,3 +72,19 @@ h1, h2, h3, h4, h5, h6 {
         transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, text-decoration-color 0.2s ease;
     }
 }
+
+/* Monospace wherever code shows up */
+pre,
+code,
+kbd,
+samp {
+    font-family: var(--wp--preset--font-family--monospace);
+}
+
+:not(pre) > :is(code, kbd, samp) {
+    font-size: 0.9em;
+}
+
+.wp-block-preformatted {
+    font-size: var(--wp--preset--font-size--small);
+}

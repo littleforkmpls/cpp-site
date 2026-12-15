@@ -192,6 +192,11 @@
 					"fontFamily": "Lora, serif",
 					"name": "Lora",
 					"slug": "lora"
+				},
+				{
+					"fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+					"name": "Monospace",
+					"slug": "monospace"
 				}
 			],
 			"fontSizes": [
@@ -306,7 +311,7 @@
 			},
 			"core/code": {
 				"color": {
-					"background": "var(--wp--preset--color--accent-5)",
+					"background": "var(--wp--preset--color--accent-3)",
 					"text": "var(--wp--preset--color--contrast)"
 				},
 				"spacing": {
@@ -318,9 +323,9 @@
 					}
 				},
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--fira-code)",
-					"fontSize": "var(--wp--preset--font-size--medium)",
-					"fontWeight": "300"
+					"fontFamily": "var(--wp--preset--font-family--monospace)",
+					"fontSize": "var(--wp--preset--font-size--small)",
+					"fontWeight": "400"
 				}
 			},
 			"core/columns": {
