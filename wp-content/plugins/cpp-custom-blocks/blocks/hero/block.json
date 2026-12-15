@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/hero",
+  "version": "1.0.0",
+  "title": "CPP Hero",
+  "category": "cpp",
+  "icon": "cover-image",
+  "description": "A full-width band with a photo that fades into the background, beside your eyebrow, heading, text, and buttons.",
+  "attributes": {
+    "mediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "focalPoint": {
+      "type": "object",
+      "default": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    "mediaPosition": {
+      "type": "string",
+      "enum": ["left", "right"],
+      "default": "left"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["full"],
+    "color": {
+      "background": true,
+      "text": true,
+      "link": false
+    }
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}

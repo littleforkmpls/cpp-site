@@ -1,0 +1,93 @@
+/*
+ * CPP Hero
+ * Full-width band. The photo sits inside the wide width and fades into the
+ * band on both sides, so it never has a hard edge, even on very wide screens.
+ */
+.wp-block-cpp-hero {
+    padding-inline: var(--wp--style--root--padding-left, 0) var(--wp--style--root--padding-right, 0);
+}
+
+.wp-block-cpp-hero:not(.has-background) {
+    background-color: var(--wp--preset--color--accent-1);
+}
+
+.wp-block-cpp-hero:not(.has-text-color) {
+    color: var(--wp--preset--color--base);
+}
+
+.cpp-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--wp--preset--spacing--60);
+    max-width: var(--wp--style--global--wide-size);
+    min-height: 520px;
+    margin-inline: auto;
+}
+
+.cpp-hero__media {
+    position: relative;
+    min-height: 320px;
+}
+
+.cpp-hero__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 65%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 65%, transparent);
+}
+
+.cpp-hero__content {
+    align-self: center;
+    padding-block: var(--wp--preset--spacing--70);
+}
+
+/* Photo on the right: mirror the columns and the fade */
+.cpp-hero--media-right .cpp-hero__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.cpp-hero--media-right .cpp-hero__media {
+    order: 2;
+}
+
+.cpp-hero--media-right .cpp-hero__img {
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 18%, #000 65%, transparent);
+    mask-image: linear-gradient(to left, transparent, #000 18%, #000 65%, transparent);
+}
+
+/* No photo: text only */
+.cpp-hero--no-media .cpp-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+}
+
+.cpp-hero--no-media .cpp-hero__content {
+    max-width: 720px;
+}
+
+/* Mobile: photo on top, edge to edge, fading down into the text */
+@media (max-width: 781px) {
+    .wp-block-cpp-hero .cpp-hero__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        min-height: 0;
+    }
+
+    .wp-block-cpp-hero .cpp-hero__media {
+        order: 0;
+        height: 340px;
+        margin-inline: calc(var(--wp--style--root--padding-left, 0px) * -1) calc(var(--wp--style--root--padding-right, 0px) * -1);
+    }
+
+    .wp-block-cpp-hero .cpp-hero__img {
+        -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+        mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    }
+
+    .wp-block-cpp-hero .cpp-hero__content {
+        padding-block: 0 var(--wp--preset--spacing--70);
+    }
+}
