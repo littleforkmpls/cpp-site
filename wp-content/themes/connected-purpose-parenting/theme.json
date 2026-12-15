@@ -293,15 +293,7 @@
 							"color": "currentColor",
 							"width": "1px"
 						},
-						"css": ".wp-block-button__link:not(.has-background):hover {background-color:color-mix(in srgb, currentColor 12%, transparent);color:inherit;}",
-						"spacing": {
-							"padding": {
-								"bottom": "12px",
-								"left": "24px",
-								"right": "24px",
-								"top": "12px"
-							}
-						}
+						"css": ".wp-block-button__link:not(.has-background):hover {background-color:color-mix(in srgb, currentColor 12%, transparent);color:inherit;}"
 					}
 				}
 			},
