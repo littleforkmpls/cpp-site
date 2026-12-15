@@ -10,6 +10,7 @@ add_action('init', function () {
         'cpp-primary' => 'Main navigation',
         'cpp-social'  => 'Social links',
         'cpp-footer'  => 'Footer links',
+        'cpp-legal'   => 'Legal links',
     ]);
 });
 
