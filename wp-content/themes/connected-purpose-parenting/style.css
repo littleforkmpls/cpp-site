@@ -95,3 +95,16 @@ samp {
 var {
     font-style: italic;
 }
+
+/* Lists: tight items, shallow indent */
+.wp-block-list {
+    padding-inline-start: 1.7rem;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    margin-inline-start: 1.7rem;
+}
