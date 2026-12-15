@@ -96,16 +96,17 @@ add_action('pre_ping', function (array &$links) {
 });
 
 /**
- * Admin: no Comments menu, and the comment screens redirect to the dashboard.
+ * Admin: no Comments menu or Discussion settings, and those screens redirect to the dashboard.
  */
 add_action('admin_menu', function () {
     remove_menu_page('edit-comments.php');
+    remove_submenu_page('options-general.php', 'options-discussion.php');
 });
 
 add_action('admin_init', function () {
     global $pagenow;
 
-    if (in_array($pagenow, ['edit-comments.php', 'comment.php'], true)) {
+    if (in_array($pagenow, ['edit-comments.php', 'comment.php', 'options-discussion.php'], true)) {
         wp_safe_redirect(admin_url());
         exit;
     }
