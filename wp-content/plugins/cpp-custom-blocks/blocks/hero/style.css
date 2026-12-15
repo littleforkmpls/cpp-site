@@ -41,11 +41,11 @@
 }
 
 /*
- * --cpp-hero-edge-fade is 0 until the photo stops short of the browser edge
- * (1550px), then grows smoothly to 300px, so the far edge softens gradually.
+ * The far edge only fades once the photo stops short of the browser edge
+ * (1550px and up, below).
  */
 .cpp-hero__img {
-    --cpp-hero-edge-fade: clamp(0px, calc((100vw - 1550px) * 0.75), 300px);
+    --cpp-hero-edge-fade: 0px;
     --cpp-hero-mask: transparent 0, rgb(0 0 0 / 0.3) calc(var(--cpp-hero-edge-fade) * 0.35), rgb(0 0 0 / 0.75) calc(var(--cpp-hero-edge-fade) * 0.7), #000 var(--cpp-hero-edge-fade), #000 45%, rgb(0 0 0 / 0.5) 68%, transparent 90%;
 
     display: block;
@@ -54,6 +54,12 @@
     object-fit: cover;
     -webkit-mask-image: linear-gradient(to right, var(--cpp-hero-mask));
     mask-image: linear-gradient(to right, var(--cpp-hero-mask));
+}
+
+@media (min-width: 1550px) {
+    .cpp-hero__img {
+        --cpp-hero-edge-fade: 300px;
+    }
 }
 
 .cpp-hero__content {
