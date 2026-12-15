@@ -23,21 +23,21 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--wp--preset--spacing--60);
     max-width: var(--wp--style--global--wide-size);
-    min-height: clamp(520px, 36vw, 760px);
+    min-height: 540px;
     margin-inline: auto;
 }
 
 /*
  * The photo is positioned against the whole band, not the wide width.
  * It ends at 58% and starts at the browser edge, until it would be wider
- * than 1100px; past that, it stops short of the edge and fades in (below).
+ * than 900px; past that, it stops short of the edge and fades in (below).
  */
 .cpp-hero__media {
     position: absolute;
     top: 0;
     right: 42%;
     bottom: 0;
-    left: max(0px, calc(58% - 1100px));
+    left: max(0px, calc(58% - 900px));
 }
 
 .cpp-hero__img {
@@ -62,7 +62,7 @@
 }
 
 .cpp-hero--media-right .cpp-hero__media {
-    right: max(0px, calc(58% - 1100px));
+    right: max(0px, calc(58% - 900px));
     left: 42%;
 }
 
@@ -87,7 +87,7 @@
 }
 
 /* Very wide screens: the photo no longer reaches the edge, so fade that side too */
-@media (min-width: 1900px) {
+@media (min-width: 1550px) {
     .cpp-hero__img {
         -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 45%, transparent 90%);
         mask-image: linear-gradient(to right, transparent, #000 15%, #000 45%, transparent 90%);
