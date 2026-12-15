@@ -114,11 +114,6 @@ dd {
     margin-inline-start: 1.7rem;
 }
 
-/* Elemental adjustments */
-address {
-    font-style: normal;
-}
-
 /* Tables Default Setup */
 table {
     width: 100%;
@@ -159,4 +154,15 @@ caption {
 
 .wp-block-table {
     overflow-x: auto; /* Scroll sideways only when a table can't fit */
+}
+
+/* Random Elemental adjustments */
+address {
+    font-style: normal;
+}
+
+mark {
+    padding-inline: 0.1em;
+    background-color: color-mix(in srgb, var(--wp--preset--color--accent-2) 35%, transparent);
+    color: inherit;
 }
