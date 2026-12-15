@@ -563,7 +563,7 @@
 				}
 			},
 			"core/quote": {
-				"css": "&::before { content: \"\\201C\"; display: block; margin-bottom: -1.25rem; color: var(--wp--preset--color--accent-2); font-family: var(--wp--preset--font-family--lora); font-size: 4rem; font-style: normal; line-height: 1; } & cite::before { content: \"\\2014\\00a0\"; } &.has-text-align-center { padding-inline: 0; }",
+				"css": "position: relative; &::before { content: \"\\201C\"; position: absolute; top: 20px; left: 0; color: var(--wp--preset--color--accent-2); font-family: var(--wp--preset--font-family--lora); font-size: 5rem; font-style: normal; line-height: 1; } & cite::before { content: \"\\2014\\00a0\"; } &.has-text-align-center { padding-inline: 0; } &.has-text-align-center::before { position: static; display: block; margin-bottom: -1.25rem; }",
 				"elements": {
 					"cite": {
 						"css": "& sub { font-size: 0.65em }",
@@ -585,10 +585,10 @@
 						"right": "0"
 					},
 					"padding": {
-						"bottom": "var(--wp--preset--spacing--30)",
-						"left": "var(--wp--preset--spacing--40)",
-						"right": "var(--wp--preset--spacing--40)",
-						"top": "var(--wp--preset--spacing--30)"
+						"bottom": "20px",
+						"left": "50px",
+						"right": "20px",
+						"top": "20px"
 					}
 				},
 				"typography": {
