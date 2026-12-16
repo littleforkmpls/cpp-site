@@ -31,7 +31,7 @@
             const blockProps = useBlockProps({ className: 'cpp-hero--media-' + position });
             const innerBlocksProps = useInnerBlocksProps(
                 { className: 'cpp-hero__content is-layout-flow' },
-                { template: TEMPLATE }
+                { template: TEMPLATE, allowedBlocks: ['cpp/eyebrow', 'core/heading', 'core/paragraph', 'core/buttons'] }
             );
 
             const pickButton = (label, variant) =>
