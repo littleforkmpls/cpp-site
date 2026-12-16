@@ -83,6 +83,15 @@
     max-width: 40rem;
 }
 
+/* Group the headline with its text, and set the buttons apart as the action */
+.cpp-hero__content > .wp-block-heading + p {
+    margin-block-start: 1rem;
+}
+
+.cpp-hero__content > .wp-block-buttons {
+    margin-block-start: 2.5rem;
+}
+
 /* Photo on the right: mirror the photo, the fade, and the text column */
 .cpp-hero--media-right .cpp-hero__inner {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
