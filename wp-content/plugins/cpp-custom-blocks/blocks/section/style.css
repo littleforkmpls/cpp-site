@@ -1,0 +1,66 @@
+/*
+ * CPP Section
+ * Full-width band. Theme sets a tested background and text pair; width uses
+ * the theme's content and wide sizes; alignment applies to everything inside.
+ */
+:root :where(.is-layout-flow, .is-layout-constrained) > .wp-block-cpp-section {
+    margin-block: 0;
+}
+
+.wp-block-cpp-section {
+    padding-block: var(--wp--preset--spacing--70);
+    padding-inline: var(--wp--style--root--padding-left, 0) var(--wp--style--root--padding-right, 0);
+}
+
+/* Themes */
+.cpp-section--theme-light {
+    background-color: var(--wp--preset--color--base);
+    color: var(--wp--preset--color--contrast);
+}
+
+.cpp-section--theme-sand {
+    background-color: var(--wp--preset--color--accent-3);
+    color: var(--wp--preset--color--contrast);
+}
+
+.cpp-section--theme-teal {
+    background-color: var(--wp--preset--color--accent-1);
+    color: var(--wp--preset--color--base);
+}
+
+.cpp-section--theme-ink {
+    background-color: var(--wp--preset--color--contrast);
+    color: var(--wp--preset--color--base);
+}
+
+/* Dark themes: links follow the text color, and the eyebrow turns amber */
+.cpp-section--dark a:where(:not(.wp-element-button)) {
+    color: inherit;
+}
+
+.cpp-section--dark .wp-block-cpp-eyebrow:not(.has-text-color) {
+    color: var(--wp--preset--color--accent-2);
+}
+
+/* Width */
+.cpp-section__inner {
+    max-width: var(--wp--style--global--content-size);
+    margin-inline: auto;
+}
+
+.cpp-section--width-wide .cpp-section__inner {
+    max-width: var(--wp--style--global--wide-size);
+}
+
+/* Center alignment: text, buttons, and the eyebrow rule */
+.cpp-section--align-center .cpp-section__inner {
+    text-align: center;
+}
+
+.cpp-section--align-center .wp-block-buttons {
+    justify-content: center;
+}
+
+.cpp-section--align-center .wp-block-cpp-eyebrow::after {
+    margin-inline: auto;
+}

@@ -1,0 +1,78 @@
+(function (blocks, element, blockEditor, components) {
+    const el = element.createElement;
+    const { InspectorControls, useBlockProps, useInnerBlocksProps, InnerBlocks } = blockEditor;
+    const { PanelBody, SelectControl } = components;
+
+    const TEMPLATE = [
+        ['core/heading', { content: 'Section heading' }],
+        ['core/paragraph', { content: 'Write a paragraph or two here. Add lists, quotes, images, or buttons below as needed.' }],
+    ];
+
+    blocks.registerBlockType('cpp/section', {
+        edit(props) {
+            const { attributes, setAttributes } = props;
+            const theme = attributes.theme || 'light';
+            const width = attributes.width === 'wide' ? 'wide' : 'narrow';
+            const textAlign = attributes.textAlign === 'center' ? 'center' : 'left';
+
+            const blockProps = useBlockProps({
+                className: [
+                    'cpp-section--theme-' + theme,
+                    theme === 'teal' || theme === 'ink' ? 'cpp-section--dark' : '',
+                    'cpp-section--width-' + width,
+                    'cpp-section--align-' + textAlign,
+                ].join(' '),
+            });
+            const innerBlocksProps = useInnerBlocksProps(
+                { className: 'cpp-section__inner is-layout-flow' },
+                { template: TEMPLATE }
+            );
+
+            return el(
+                element.Fragment,
+                null,
+                el(
+                    InspectorControls,
+                    null,
+                    el(
+                        PanelBody,
+                        { title: 'Section' },
+                        el(SelectControl, {
+                            label: 'Theme',
+                            value: theme,
+                            options: [
+                                { label: 'Light', value: 'light' },
+                                { label: 'Sand', value: 'sand' },
+                                { label: 'Teal', value: 'teal' },
+                                { label: 'Ink', value: 'ink' },
+                            ],
+                            onChange: (value) => setAttributes({ theme: value }),
+                        }),
+                        el(SelectControl, {
+                            label: 'Width',
+                            value: width,
+                            options: [
+                                { label: 'Narrow (reading)', value: 'narrow' },
+                                { label: 'Wide', value: 'wide' },
+                            ],
+                            onChange: (value) => setAttributes({ width: value }),
+                        }),
+                        el(SelectControl, {
+                            label: 'Alignment',
+                            value: textAlign,
+                            options: [
+                                { label: 'Left', value: 'left' },
+                                { label: 'Center', value: 'center' },
+                            ],
+                            onChange: (value) => setAttributes({ textAlign: value }),
+                        })
+                    )
+                ),
+                el('section', blockProps, el('div', innerBlocksProps))
+            );
+        },
+        save() {
+            return el(InnerBlocks.Content);
+        },
+    });
+})(wp.blocks, wp.element, wp.blockEditor, wp.components);

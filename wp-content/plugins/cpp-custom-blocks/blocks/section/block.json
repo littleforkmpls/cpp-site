@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/section",
+  "version": "1.0.0",
+  "title": "CPP Section",
+  "category": "cpp",
+  "icon": "align-wide",
+  "description": "A full-width page section with a color theme, width, and alignment. Put any blocks inside.",
+  "attributes": {
+    "theme": {
+      "type": "string",
+      "enum": ["light", "sand", "teal", "ink"],
+      "default": "light"
+    },
+    "width": {
+      "type": "string",
+      "enum": ["narrow", "wide"],
+      "default": "narrow"
+    },
+    "textAlign": {
+      "type": "string",
+      "enum": ["left", "center"],
+      "default": "left"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["full"],
+    "spacing": {
+      "padding": ["top", "bottom"]
+    }
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}
