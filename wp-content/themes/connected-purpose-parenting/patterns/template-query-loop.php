@@ -2,6 +2,7 @@
 /**
  * Title: List of posts, 1 column
  * Slug: connected-purpose-parenting/template-query-loop
+ * Inserter: no
  * Categories: query
  * Block Types: core/query
  * Description: A list of posts, 1 column, with featured image and post date.

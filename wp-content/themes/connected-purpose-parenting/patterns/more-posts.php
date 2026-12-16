@@ -2,6 +2,7 @@
 /**
  * Title: More posts
  * Slug: connected-purpose-parenting/more-posts
+ * Inserter: no
  * Description: Displays a list of posts with title and date.
  * Categories: query
  * Block Types: core/query

@@ -2,6 +2,7 @@
 /**
  * Title: Post navigation
  * Slug: connected-purpose-parenting/post-navigation
+ * Inserter: no
  * Categories: text
  * Description: Next and previous post links.
  * Block Types: core/post-navigation-link
