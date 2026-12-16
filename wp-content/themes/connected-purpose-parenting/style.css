@@ -199,3 +199,8 @@ mark {
 .cpp-section--theme-ink :is(.wp-block-code, .wp-block-preformatted) {
     background-color: color-mix(in srgb, var(--wp--preset--color--base) 8%, var(--wp--preset--color--contrast));
 }
+
+/* The footer sits flush against the last section (no cream strip above it) */
+.wp-site-blocks > footer {
+    margin-block-start: 0;
+}
