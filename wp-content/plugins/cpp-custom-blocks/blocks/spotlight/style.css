@@ -1,37 +1,56 @@
 /*
  * CPP Spotlight
- * A photo or book cover beside text, inside a CPP Section. The section sets
- * the theme and overall width; this block sets the two columns.
+ * An image beside text, inside a CPP Section. The section sets the theme and
+ * overall width; this block sets the two columns. The text gets the larger one.
  */
 .wp-block-cpp-spotlight {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--wp--preset--spacing--60);
     align-items: center;
 }
 
 /* Image on the right: it stays first in the HTML, so it's still on top on mobile */
+.cpp-spotlight--media-right {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
 .cpp-spotlight--media-right .cpp-spotlight__media {
     order: 1;
 }
 
-/* Photo: cropped to a consistent shape around the focal point */
+/* Lets the image size itself against its column (cqi) */
+.cpp-spotlight__media {
+    container-type: inline-size;
+}
+
+/* Original: never cropped, and never taller than Portrait would be */
 .cpp-spotlight__img {
     display: block;
     width: 100%;
     height: auto;
+    max-height: calc(100cqi * 4 / 3);
+    object-fit: contain;
 }
 
-.cpp-spotlight--photo .cpp-spotlight__img {
-    aspect-ratio: 4 / 5;
+/* Cropped shapes, around the focal point */
+.cpp-spotlight--shape-portrait .cpp-spotlight__img {
+    aspect-ratio: 3 / 4;
     object-fit: cover;
 }
 
-/* Book cover: never cropped, centered in its column */
-.cpp-spotlight--cover .cpp-spotlight__img {
-    max-width: 360px;
-    margin-inline: auto;
-    box-shadow: 0 20px 40px rgb(0 0 0 / 0.25);
+.cpp-spotlight--shape-square .cpp-spotlight__img {
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.cpp-spotlight--shape-landscape .cpp-spotlight__img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.cpp-spotlight__content {
+    max-width: 40rem;
 }
 
 /* Set the buttons apart as the action, like the hero */
@@ -45,6 +64,10 @@
     justify-content: center;
 }
 
+.cpp-spotlight--no-media .cpp-spotlight__content {
+    max-width: none;
+}
+
 /* Mobile: image on top */
 @media (max-width: 781px) {
     .wp-block-cpp-spotlight {
@@ -54,9 +77,5 @@
 
     .cpp-spotlight--media-right .cpp-spotlight__media {
         order: 0;
-    }
-
-    .cpp-spotlight--cover .cpp-spotlight__img {
-        max-width: 260px;
     }
 }

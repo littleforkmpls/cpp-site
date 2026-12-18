@@ -27,7 +27,8 @@
     blocks.registerBlockType('cpp/spotlight', {
         edit(props) {
             const { attributes, setAttributes } = props;
-            const type = attributes.mediaType === 'cover' ? 'cover' : 'photo';
+            const shape = attributes.imageShape || 'original';
+            const isCropped = shape !== 'original';
             const position = attributes.mediaPosition === 'right' ? 'right' : 'left';
             const focal = attributes.focalPoint || { x: 0.5, y: 0.5 };
 
@@ -39,7 +40,7 @@
             const url = media ? (sizes && sizes.large ? sizes.large.source_url : media.source_url) : '';
 
             const blockProps = useBlockProps({
-                className: 'cpp-spotlight--' + type + ' cpp-spotlight--media-' + position,
+                className: 'cpp-spotlight--shape-' + shape + ' cpp-spotlight--media-' + position,
             });
             const innerBlocksProps = useInnerBlocksProps(
                 { className: 'cpp-spotlight__content is-layout-flow' },
@@ -80,16 +81,18 @@
                               )
                             : el('p', null, 'Without an image, the text shows as one centered column on the site.'),
                         el(SelectControl, {
-                            label: 'Image type',
-                            help: type === 'cover' ? 'Shows the whole cover.' : 'Crops the photo to fit.',
-                            value: type,
+                            label: 'Image shape',
+                            help: isCropped ? 'Crops the image to fit. Use the focal point to choose what stays in view.' : 'Shows the whole image, no cropping.',
+                            value: shape,
                             options: [
-                                { label: 'Photo', value: 'photo' },
-                                { label: 'Book cover', value: 'cover' },
+                                { label: 'Original', value: 'original' },
+                                { label: 'Portrait (3:4)', value: 'portrait' },
+                                { label: 'Square (1:1)', value: 'square' },
+                                { label: 'Landscape (4:3)', value: 'landscape' },
                             ],
-                            onChange: (mediaType) => setAttributes({ mediaType }),
+                            onChange: (imageShape) => setAttributes({ imageShape }),
                         }),
-                        url && type === 'photo'
+                        url && isCropped
                             ? el(FocalPointPicker, {
                                   label: 'Focal point',
                                   url: url,
@@ -119,7 +122,7 @@
                                   className: 'cpp-spotlight__img',
                                   src: url,
                                   alt: '',
-                                  style: type === 'photo' ? { objectPosition: percent(focal.x) + ' ' + percent(focal.y) } : undefined,
+                                  style: isCropped ? { objectPosition: percent(focal.x) + ' ' + percent(focal.y) } : undefined,
                               })
                             : el('div', { style: PLACEHOLDER_STYLE }, pickButton('Select image', 'primary'))
                     ),

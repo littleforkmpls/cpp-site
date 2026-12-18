@@ -6,17 +6,17 @@
   "title": "CPP Spotlight",
   "category": "cpp",
   "icon": "align-pull-left",
-  "description": "Puts one thing in focus: a photo or book cover beside your heading, text, and buttons. Without an image, the text fills a single column.",
+  "description": "Puts one thing in focus: an image beside your heading, text, and buttons. Without an image, the text fills a single column.",
   "parent": ["cpp/section"],
   "attributes": {
     "mediaId": {
       "type": "number",
       "default": 0
     },
-    "mediaType": {
+    "imageShape": {
       "type": "string",
-      "enum": ["photo", "cover"],
-      "default": "photo"
+      "enum": ["original", "portrait", "square", "landscape"],
+      "default": "original"
     },
     "mediaPosition": {
       "type": "string",
