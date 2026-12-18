@@ -1,0 +1,134 @@
+(function (blocks, element, blockEditor, components, data) {
+    const el = element.createElement;
+    const { InspectorControls, MediaUpload, MediaUploadCheck, useBlockProps, useInnerBlocksProps, InnerBlocks } = blockEditor;
+    const { PanelBody, Button, FocalPointPicker, SelectControl } = components;
+    const { useSelect } = data;
+
+    const ALLOWED_BLOCKS = ['cpp/eyebrow', 'core/heading', 'core/paragraph', 'core/list', 'core/buttons'];
+
+    const TEMPLATE = [
+        ['core/heading', { level: 2, content: 'Spotlight heading' }],
+        ['core/paragraph', { content: 'A short paragraph about the person, book, or program in focus.' }],
+        ['core/buttons', {}, [['core/button', { text: 'Learn More' }]]],
+    ];
+
+    const PLACEHOLDER_STYLE = {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '320px',
+        border: '1px dashed currentColor',
+    };
+
+    function percent(value) {
+        return Math.round((typeof value === 'number' ? value : 0.5) * 10000) / 100 + '%';
+    }
+
+    blocks.registerBlockType('cpp/spotlight', {
+        edit(props) {
+            const { attributes, setAttributes } = props;
+            const type = attributes.mediaType === 'cover' ? 'cover' : 'photo';
+            const position = attributes.mediaPosition === 'right' ? 'right' : 'left';
+            const focal = attributes.focalPoint || { x: 0.5, y: 0.5 };
+
+            const media = useSelect(
+                (select) => (attributes.mediaId ? select('core').getMedia(attributes.mediaId) : null),
+                [attributes.mediaId]
+            );
+            const sizes = media && media.media_details && media.media_details.sizes;
+            const url = media ? (sizes && sizes.large ? sizes.large.source_url : media.source_url) : '';
+
+            const blockProps = useBlockProps({
+                className: 'cpp-spotlight--' + type + ' cpp-spotlight--media-' + position,
+            });
+            const innerBlocksProps = useInnerBlocksProps(
+                { className: 'cpp-spotlight__content is-layout-flow' },
+                { template: TEMPLATE, allowedBlocks: ALLOWED_BLOCKS }
+            );
+
+            const pickButton = (label, variant) =>
+                el(
+                    MediaUploadCheck,
+                    null,
+                    el(MediaUpload, {
+                        allowedTypes: ['image'],
+                        value: attributes.mediaId,
+                        onSelect: (picked) => setAttributes({ mediaId: picked.id }),
+                        render: ({ open }) => el(Button, { variant: variant, onClick: open }, label),
+                    })
+                );
+
+            return el(
+                element.Fragment,
+                null,
+                el(
+                    InspectorControls,
+                    null,
+                    el(
+                        PanelBody,
+                        { title: 'Image' },
+                        pickButton(attributes.mediaId ? 'Replace image' : 'Select image', 'secondary'),
+                        attributes.mediaId
+                            ? el(
+                                  Button,
+                                  {
+                                      variant: 'link',
+                                      isDestructive: true,
+                                      onClick: () => setAttributes({ mediaId: 0 }),
+                                  },
+                                  'Remove image'
+                              )
+                            : el('p', null, 'Without an image, the text shows as one centered column on the site.'),
+                        el(SelectControl, {
+                            label: 'Image type',
+                            help: type === 'cover' ? 'Shows the whole cover.' : 'Crops the photo to fit.',
+                            value: type,
+                            options: [
+                                { label: 'Photo', value: 'photo' },
+                                { label: 'Book cover', value: 'cover' },
+                            ],
+                            onChange: (mediaType) => setAttributes({ mediaType }),
+                        }),
+                        url && type === 'photo'
+                            ? el(FocalPointPicker, {
+                                  label: 'Focal point',
+                                  url: url,
+                                  value: focal,
+                                  onChange: (focalPoint) => setAttributes({ focalPoint }),
+                              })
+                            : null,
+                        el(SelectControl, {
+                            label: 'Image side',
+                            value: position,
+                            options: [
+                                { label: 'Left', value: 'left' },
+                                { label: 'Right', value: 'right' },
+                            ],
+                            onChange: (mediaPosition) => setAttributes({ mediaPosition }),
+                        })
+                    )
+                ),
+                el(
+                    'div',
+                    blockProps,
+                    el(
+                        'div',
+                        { className: 'cpp-spotlight__media' },
+                        url
+                            ? el('img', {
+                                  className: 'cpp-spotlight__img',
+                                  src: url,
+                                  alt: '',
+                                  style: type === 'photo' ? { objectPosition: percent(focal.x) + ' ' + percent(focal.y) } : undefined,
+                              })
+                            : el('div', { style: PLACEHOLDER_STYLE }, pickButton('Select image', 'primary'))
+                    ),
+                    el('div', innerBlocksProps)
+                )
+            );
+        },
+        save() {
+            return el(InnerBlocks.Content);
+        },
+    });
+})(wp.blocks, wp.element, wp.blockEditor, wp.components, wp.data);

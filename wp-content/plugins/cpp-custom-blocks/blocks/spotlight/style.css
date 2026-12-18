@@ -1,0 +1,62 @@
+/*
+ * CPP Spotlight
+ * A photo or book cover beside text, inside a CPP Section. The section sets
+ * the theme and overall width; this block sets the two columns.
+ */
+.wp-block-cpp-spotlight {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--wp--preset--spacing--60);
+    align-items: center;
+}
+
+/* Image on the right: it stays first in the HTML, so it's still on top on mobile */
+.cpp-spotlight--media-right .cpp-spotlight__media {
+    order: 1;
+}
+
+/* Photo: cropped to a consistent shape around the focal point */
+.cpp-spotlight__img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cpp-spotlight--photo .cpp-spotlight__img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+/* Book cover: never cropped, centered in its column */
+.cpp-spotlight--cover .cpp-spotlight__img {
+    max-width: 360px;
+    margin-inline: auto;
+    box-shadow: 0 20px 40px rgb(0 0 0 / 0.25);
+}
+
+/* Set the buttons apart as the action, like the hero */
+.cpp-spotlight__content > .wp-block-buttons {
+    margin-block-start: 2.5rem;
+}
+
+/* No image: one centered column at the reading width */
+.cpp-spotlight--no-media {
+    grid-template-columns: minmax(0, var(--wp--style--global--content-size));
+    justify-content: center;
+}
+
+/* Mobile: image on top */
+@media (max-width: 781px) {
+    .wp-block-cpp-spotlight {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--wp--preset--spacing--40);
+    }
+
+    .cpp-spotlight--media-right .cpp-spotlight__media {
+        order: 0;
+    }
+
+    .cpp-spotlight--cover .cpp-spotlight__img {
+        max-width: 260px;
+    }
+}

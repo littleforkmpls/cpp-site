@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/spotlight",
+  "version": "1.0.0",
+  "title": "CPP Spotlight",
+  "category": "cpp",
+  "icon": "align-pull-left",
+  "description": "Puts one thing in focus: a photo or book cover beside your heading, text, and buttons. Without an image, the text fills a single column.",
+  "parent": ["cpp/section"],
+  "attributes": {
+    "mediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "mediaType": {
+      "type": "string",
+      "enum": ["photo", "cover"],
+      "default": "photo"
+    },
+    "mediaPosition": {
+      "type": "string",
+      "enum": ["left", "right"],
+      "default": "left"
+    },
+    "focalPoint": {
+      "type": "object",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}
