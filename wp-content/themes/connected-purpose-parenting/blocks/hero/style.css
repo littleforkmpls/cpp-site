@@ -139,17 +139,4 @@
     .hero__img {
         --hero-edge-fade: 300px;
     }
-
-    .hero__content {
-        padding-left: 50px;
-    }
-
-    .hero--mediaRight .hero__content {
-        padding-right: 50px;
-        padding-left: 0;
-    }
-
-    .hero--noMedia .hero__content {
-        padding-left: 0;
-    }
 }
