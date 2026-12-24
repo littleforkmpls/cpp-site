@@ -2,21 +2,11 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "cpp/copyright",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "CPP Copyright",
   "category": "cpp",
   "icon": "editor-paragraph",
-  "description": "A copyright line with a year range that updates itself.",
-  "attributes": {
-    "startYear": {
-      "type": "number",
-      "default": 2026
-    },
-    "holder": {
-      "type": "string",
-      "default": "Sovady Huston Coaching L.L.C."
-    }
-  },
+  "description": "A copyright line with a year range that updates itself. The name and first year are set in Appearance → Site Options → Footer.",
   "supports": {
     "html": false
   },
