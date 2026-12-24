@@ -18,6 +18,11 @@
       "enum": ["original", "portrait", "square", "landscape"],
       "default": "original"
     },
+    "imageWidth": {
+      "type": "string",
+      "enum": ["small", "medium", "large"],
+      "default": "medium"
+    },
     "mediaPosition": {
       "type": "string",
       "enum": ["left", "right"],

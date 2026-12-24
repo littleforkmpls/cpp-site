@@ -1,18 +1,32 @@
 /*
  * CPP Spotlight
  * An image beside text, inside a CPP Section. The section sets the theme and
- * overall width; this block sets the two columns. The text gets the larger one.
+ * overall width; this block sets the two columns and how much the image gets.
  */
 .wp-block-cpp-spotlight {
+    --cpp-spotlight-media: 5fr;
+    --cpp-spotlight-text: 7fr;
+
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, var(--cpp-spotlight-media)) minmax(0, var(--cpp-spotlight-text));
     gap: var(--wp--preset--spacing--60);
     align-items: center;
 }
 
+/* Image width: Medium is the default above */
+.cpp-spotlight--width-small {
+    --cpp-spotlight-media: 1fr;
+    --cpp-spotlight-text: 2fr;
+}
+
+.cpp-spotlight--width-large {
+    --cpp-spotlight-media: 1fr;
+    --cpp-spotlight-text: 1fr;
+}
+
 /* Image on the right: it stays first in the HTML, so it's still on top on mobile */
 .cpp-spotlight--media-right {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, var(--cpp-spotlight-text)) minmax(0, var(--cpp-spotlight-media));
 }
 
 .cpp-spotlight--media-right .cpp-spotlight__media {
