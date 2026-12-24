@@ -55,10 +55,17 @@
             const url = media ? (sizes && sizes.large ? sizes.large.source_url : media.source_url) : '';
 
             const blockProps = useBlockProps({
-                className: 'cpp-spotlight--shape-' + shape + ' cpp-spotlight--width-' + width + ' cpp-spotlight--media-' + position,
+                className: [
+                    'spotlight',
+                    isCropped ? 'spotlight--shape' + shape.charAt(0).toUpperCase() + shape.slice(1) : '',
+                    width !== 'medium' ? 'spotlight--width' + width.charAt(0).toUpperCase() + width.slice(1) : '',
+                    position === 'right' ? 'spotlight--mediaRight' : '',
+                ]
+                    .filter(Boolean)
+                    .join(' '),
             });
             const innerBlocksProps = useInnerBlocksProps(
-                { className: 'cpp-spotlight__content is-layout-flow' },
+                { className: 'spotlight__content is-layout-flow' },
                 { template: TEMPLATE, allowedBlocks: ALLOWED_BLOCKS }
             );
 
@@ -149,10 +156,10 @@
                     blockProps,
                     el(
                         'div',
-                        { className: 'cpp-spotlight__media' },
+                        { className: 'spotlight__media' },
                         url
                             ? el('img', {
-                                  className: 'cpp-spotlight__img',
+                                  className: 'spotlight__img',
                                   src: url,
                                   alt: '',
                                   style: isCropped ? { objectPosition: percent(focal.x) + ' ' + percent(focal.y) } : undefined,

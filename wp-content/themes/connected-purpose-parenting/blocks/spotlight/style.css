@@ -1,45 +1,27 @@
 /*
- * CPP Spotlight
- * An image beside text, inside a CPP Section. The section sets the theme and
- * overall width; this block sets the two columns and how much the image gets.
+ * Spotlight
+ * An image beside text, inside a Section. The section sets the theme and
+ * overall width; this sets the two columns and how much the image gets.
+ * Mobile: one column, image on top. From 782px: side by side.
+ * Defaults: Original shape (no crop), Medium width, image on the left.
  */
-.wp-block-cpp-spotlight {
-    --cpp-spotlight-media: 5fr;
-    --cpp-spotlight-text: 7fr;
+.spotlight {
+    --spotlight-media: 5fr;
+    --spotlight-text: 7fr;
 
     display: grid;
-    grid-template-columns: minmax(0, var(--cpp-spotlight-media)) minmax(0, var(--cpp-spotlight-text));
-    gap: var(--wp--preset--spacing--60);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp--preset--spacing--40);
     align-items: center;
 }
 
-/* Image width: Medium is the default above */
-.cpp-spotlight--width-small {
-    --cpp-spotlight-media: 1fr;
-    --cpp-spotlight-text: 2fr;
-}
-
-.cpp-spotlight--width-large {
-    --cpp-spotlight-media: 1fr;
-    --cpp-spotlight-text: 1fr;
-}
-
-/* Image on the right: it stays first in the HTML, so it's still on top on mobile */
-.cpp-spotlight--media-right {
-    grid-template-columns: minmax(0, var(--cpp-spotlight-text)) minmax(0, var(--cpp-spotlight-media));
-}
-
-.cpp-spotlight--media-right .cpp-spotlight__media {
-    order: 1;
-}
-
 /* Lets the image size itself against its column (cqi) */
-.cpp-spotlight__media {
+.spotlight__media {
     container-type: inline-size;
 }
 
 /* Original: never cropped, and never taller than Portrait would be */
-.cpp-spotlight__img {
+.spotlight__img {
     display: block;
     width: 100%;
     height: auto;
@@ -47,49 +29,64 @@
     object-fit: contain;
 }
 
-/* Cropped shapes, around the focal point */
-.cpp-spotlight--shape-portrait .cpp-spotlight__img {
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-}
-
-.cpp-spotlight--shape-square .cpp-spotlight__img {
-    aspect-ratio: 1;
-    object-fit: cover;
-}
-
-.cpp-spotlight--shape-landscape .cpp-spotlight__img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-}
-
-.cpp-spotlight__content {
+.spotlight__content {
     max-width: 40rem;
 }
 
 /* Set the buttons apart as the action, like the hero */
-.cpp-spotlight__content > .wp-block-buttons {
+.spotlight__content > .wp-block-buttons {
     margin-block-start: 2.5rem;
 }
 
-/* No image: one centered column at the reading width */
-.cpp-spotlight--no-media {
+/* Shape: cropped around the focal point */
+.spotlight--shapePortrait .spotlight__img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.spotlight--shapeSquare .spotlight__img {
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.spotlight--shapeLandscape .spotlight__img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Width: how much of the row the image gets from 782px */
+.spotlight--widthSmall {
+    --spotlight-media: 1fr;
+    --spotlight-text: 2fr;
+}
+
+.spotlight--widthLarge {
+    --spotlight-media: 1fr;
+    --spotlight-text: 1fr;
+}
+
+@media (min-width: 782px) {
+    .spotlight {
+        grid-template-columns: minmax(0, var(--spotlight-media)) minmax(0, var(--spotlight-text));
+        gap: var(--wp--preset--spacing--60);
+    }
+
+    /* Image on the right. It stays first in the HTML, so it's on top on mobile. */
+    .spotlight--mediaRight {
+        grid-template-columns: minmax(0, var(--spotlight-text)) minmax(0, var(--spotlight-media));
+    }
+
+    .spotlight--mediaRight .spotlight__media {
+        order: 1;
+    }
+}
+
+/* No image: one centered column at the reading width. After the media query so it wins there too. */
+.spotlight--noMedia {
     grid-template-columns: minmax(0, var(--wp--style--global--content-size));
     justify-content: center;
 }
 
-.cpp-spotlight--no-media .cpp-spotlight__content {
+.spotlight--noMedia .spotlight__content {
     max-width: none;
-}
-
-/* Mobile: image on top */
-@media (max-width: 781px) {
-    .wp-block-cpp-spotlight {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--wp--preset--spacing--40);
-    }
-
-    .cpp-spotlight--media-right .cpp-spotlight__media {
-        order: 0;
-    }
 }
