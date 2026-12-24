@@ -1,4 +1,8 @@
-.cpp-legal-menu__list {
+/*
+ * Legal Nav
+ * A single wrapping row of links from the "Legal links" menu.
+ */
+.legalNav__list {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
@@ -7,11 +11,11 @@
     list-style: none;
 }
 
-.cpp-legal-menu a {
+.legalNav__link {
     color: inherit;
 }
 
 /* Editor: render only, no clicking through */
-.editor-styles-wrapper .cpp-legal-menu a {
+.editor-styles-wrapper .legalNav__link {
     pointer-events: none;
 }

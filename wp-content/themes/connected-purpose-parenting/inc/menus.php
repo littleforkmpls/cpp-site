@@ -1,11 +1,17 @@
 <?php
 
+/**
+ * Menu locations and the helpers the menu blocks share.
+ *
+ * @package Connected_Purpose_Parenting
+ */
+
 defined('ABSPATH') || exit;
 
 /**
  * Menu locations. Registering these also brings back Appearance → Menus.
  */
-add_action('init', function () {
+add_action('init', static function (): void {
     register_nav_menus([
         'cpp-primary' => 'Main navigation',
         'cpp-social'  => 'Social links',
@@ -19,21 +25,19 @@ add_action('init', function () {
  */
 function cpp_menu_get_items(string $location): array
 {
-    $locations = get_nav_menu_locations();
+    $menu_locations = get_nav_menu_locations();
 
-    if (empty($locations[$location])) {
+    if (empty($menu_locations[$location])) {
         return [];
     }
 
-    $items = wp_get_nav_menu_items($locations[$location]);
+    $menu_items = wp_get_nav_menu_items($menu_locations[$location]);
 
-    if (!$items) {
+    if (!$menu_items) {
         return [];
     }
 
-    return array_values(array_filter($items, function ($item) {
-        return empty($item->_invalid);
-    }));
+    return array_values(array_filter($menu_items, static fn (WP_Post $item): bool => empty($item->_invalid)));
 }
 
 /**
@@ -41,13 +45,21 @@ function cpp_menu_get_items(string $location): array
  */
 function cpp_menu_tree(array $items): array
 {
-    $byParent = [];
+    $menu_by_parent = [];
 
     foreach ($items as $item) {
-        $byParent[(int) $item->menu_item_parent][] = $item;
+        $menu_by_parent[(int) $item->menu_item_parent][] = $item;
     }
 
-    return $byParent;
+    return $menu_by_parent;
+}
+
+/**
+ * Whether a menu item points at the page being viewed.
+ */
+function cpp_menu_is_current(WP_Post $item): bool
+{
+    return $item->type === 'post_type' && (int) $item->object_id === get_queried_object_id();
 }
 
 /**
@@ -60,7 +72,7 @@ function cpp_social_icon(string $url): string
         return 'email';
     }
 
-    $domains = [
+    $social_domains = [
         'instagram.com'      => 'instagram',
         'facebook.com'       => 'facebook',
         'fb.com'             => 'facebook',
@@ -84,12 +96,12 @@ function cpp_social_icon(string $url): string
         'substack.com'       => 'substack',
     ];
 
-    $host = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+    $social_host = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
 
-    foreach ($domains as $domain => $icon) {
+    foreach ($social_domains as $social_domain => $social_icon) {
         // Exact domain or any subdomain of it (www., m., name.substack.com, ...).
-        if ($host === $domain || substr($host, -strlen('.' . $domain)) === '.' . $domain) {
-            return $icon;
+        if ($social_host === $social_domain || str_ends_with($social_host, '.' . $social_domain)) {
+            return $social_icon;
         }
     }
 
@@ -97,7 +109,8 @@ function cpp_social_icon(string $url): string
 }
 
 /**
- * Social links list. Neutral class so each context can style it.
+ * The Social Links list. Used by the Social Links block and the nav drawer;
+ * both load the Social Links stylesheet.
  */
 function cpp_social_html(array $items): string
 {
@@ -105,19 +118,17 @@ function cpp_social_html(array $items): string
         return '';
     }
 
-    $html = '';
+    $social_html = '';
 
     foreach ($items as $item) {
-        $target = $item->target === '_blank' ? ' target="_blank" rel="noopener"' : '';
-
-        $html .= sprintf(
-            '<li><a href="%s" aria-label="%s"%s>%s</a></li>',
+        $social_html .= sprintf(
+            '<li class="socialLinks__item"><a class="socialLinks__link" href="%s" aria-label="%s"%s>%s</a></li>',
             esc_url($item->url, ['http', 'https', 'mailto']),
             esc_attr(wp_strip_all_tags($item->title)),
-            $target,
+            $item->target === '_blank' ? ' target="_blank" rel="noopener"' : '',
             cpp_blocks_icon(cpp_social_icon($item->url))
         );
     }
 
-    return '<ul class="cpp-social">' . $html . '</ul>';
+    return '<ul class="socialLinks">' . $social_html . '</ul>';
 }

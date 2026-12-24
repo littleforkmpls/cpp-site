@@ -1,24 +1,34 @@
 <?php
 
+/**
+ * CPP Legal Menu: a single row of links from the "Legal links" menu.
+ *
+ * @package Connected_Purpose_Parenting
+ */
+
 defined('ABSPATH') || exit;
 
-$cppLegalItems = cpp_menu_get_items('cpp-legal');
+$legal_items = cpp_menu_get_items('cpp-legal');
 
-if (!$cppLegalItems) {
+if (!$legal_items) {
     if (defined('REST_REQUEST') && REST_REQUEST) {
         echo '<p>Assign a menu to "Legal links" in Appearance → Menus.</p>';
     }
+
     return;
 }
 ?>
-<nav <?php echo get_block_wrapper_attributes(['class' => 'cpp-legal-menu', 'aria-label' => 'Legal']); ?>>
-    <ul class="cpp-legal-menu__list">
-        <?php foreach ($cppLegalItems as $cppLegalItem) : ?>
-            <?php
-            $cppLegalCurrent = $cppLegalItem->type === 'post_type'
-                && (int) $cppLegalItem->object_id === get_queried_object_id();
-            ?>
-            <li><a href="<?php echo esc_url($cppLegalItem->url); ?>"<?php echo $cppLegalCurrent ? ' aria-current="page"' : ''; ?><?php echo $cppLegalItem->target === '_blank' ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html(wp_strip_all_tags($cppLegalItem->title)); ?></a></li>
+<nav <?php echo get_block_wrapper_attributes(['class' => 'legalNav', 'aria-label' => 'Legal']); ?>>
+    <ul class="legalNav__list">
+        <?php foreach ($legal_items as $legal_item) : ?>
+            <li class="legalNav__item">
+                <a
+                    class="legalNav__link"
+                    href="<?php echo esc_url($legal_item->url); ?>"
+                    <?php echo cpp_menu_is_current($legal_item) ? 'aria-current="page"' : ''; ?>
+                    <?php echo $legal_item->target === '_blank' ? 'target="_blank" rel="noopener"' : ''; ?>
+                ><?php echo esc_html(wp_strip_all_tags($legal_item->title)); ?></a>
+            </li>
         <?php endforeach; ?>
     </ul>
 </nav>
