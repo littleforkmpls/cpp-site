@@ -1,20 +1,24 @@
-.cpp-alert {
-    box-sizing: border-box;
+/*
+ * Site Alert
+ * The announcement bar: teal, small uppercase cream text, amber links.
+ */
+.siteAlert {
     padding: 0.7rem var(--wp--style--root--padding-right, 1.5rem) 0.7rem var(--wp--style--root--padding-left, 1.5rem);
-    background: var(--wp--preset--color--accent-1);
+    background-color: var(--wp--preset--color--accent-1);
     color: var(--wp--preset--color--base);
     text-align: center;
 }
 
-.cpp-alert__message {
+.siteAlert__message {
     margin: 0;
     font-size: var(--wp--preset--font-size--small);
     line-height: 1.5;
-    text-transform: uppercase;
     letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
-.cpp-alert a {
+/* Links come from the Site Options message, so they're styled as content */
+.siteAlert__message a {
     margin-left: 0.5em;
     color: var(--wp--preset--color--accent-2);
     text-decoration: underline;
@@ -22,12 +26,14 @@
     white-space: nowrap;
 }
 
-.cpp-alert a:hover {
-    text-decoration-thickness: 2px;
+@media (hover: hover) and (pointer: fine) {
+    .siteAlert__message a:hover {
+        text-decoration-thickness: 2px;
+    }
 }
 
-/* Editor placeholder when the alert is off */
-.cpp-alert__placeholder {
+/* Editor only: a note when the alert is off, and links that don't navigate */
+.siteAlert__placeholder {
     margin: 0;
     padding: 0.5rem 1rem;
     border: 1px dashed currentColor;
@@ -36,6 +42,6 @@
     opacity: 0.6;
 }
 
-.editor-styles-wrapper .cpp-alert a {
+.editor-styles-wrapper .siteAlert__message a {
     pointer-events: none;
 }
