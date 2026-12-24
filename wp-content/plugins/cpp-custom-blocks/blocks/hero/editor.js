@@ -11,6 +11,14 @@
         ['core/buttons', {}, [['core/button', { text: 'Book a Clarity Call' }]]],
     ];
 
+    const PANEL_ROW_STYLE = {
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: '12px',
+        marginBottom: '24px',
+    };
+
     function percent(value, fallback) {
         return Math.round((typeof value === 'number' ? value : fallback) * 10000) / 100 + '%';
     }
@@ -55,18 +63,22 @@
                     el(
                         PanelBody,
                         { title: 'Photo' },
-                        pickButton(attributes.mediaId ? 'Replace photo' : 'Select photo', 'secondary'),
-                        attributes.mediaId
-                            ? el(
-                                  Button,
-                                  {
-                                      variant: 'link',
-                                      isDestructive: true,
-                                      onClick: () => setAttributes({ mediaId: 0 }),
-                                  },
-                                  'Remove photo'
-                              )
-                            : null,
+                        el(
+                            'div',
+                            { style: PANEL_ROW_STYLE },
+                            pickButton(attributes.mediaId ? 'Replace photo' : 'Select photo', 'secondary'),
+                            attributes.mediaId
+                                ? el(
+                                      Button,
+                                      {
+                                          variant: 'link',
+                                          isDestructive: true,
+                                          onClick: () => setAttributes({ mediaId: 0 }),
+                                      },
+                                      'Remove photo'
+                                  )
+                                : null
+                        ),
                         url
                             ? el(FocalPointPicker, {
                                   label: 'Focal point',

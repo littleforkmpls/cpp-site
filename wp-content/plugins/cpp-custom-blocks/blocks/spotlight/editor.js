@@ -12,6 +12,14 @@
         ['core/buttons', {}, [['core/button', { text: 'Learn More' }]]],
     ];
 
+    const PANEL_ROW_STYLE = {
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: '12px',
+        marginBottom: '24px',
+    };
+
     const PLACEHOLDER_STYLE = {
         display: 'flex',
         alignItems: 'center',
@@ -68,18 +76,22 @@
                     el(
                         PanelBody,
                         { title: 'Image' },
-                        pickButton(attributes.mediaId ? 'Replace image' : 'Select image', 'secondary'),
-                        attributes.mediaId
-                            ? el(
-                                  Button,
-                                  {
-                                      variant: 'link',
-                                      isDestructive: true,
-                                      onClick: () => setAttributes({ mediaId: 0 }),
-                                  },
-                                  'Remove image'
-                              )
-                            : el('p', null, 'Without an image, the text shows as one centered column on the site.'),
+                        el(
+                            'div',
+                            { style: PANEL_ROW_STYLE },
+                            pickButton(attributes.mediaId ? 'Replace image' : 'Select image', 'secondary'),
+                            attributes.mediaId
+                                ? el(
+                                      Button,
+                                      {
+                                          variant: 'link',
+                                          isDestructive: true,
+                                          onClick: () => setAttributes({ mediaId: 0 }),
+                                      },
+                                      'Remove image'
+                                  )
+                                : el('p', { style: { margin: 0 } }, 'Without an image, the text shows as one centered column on the site.')
+                        ),
                         el(SelectControl, {
                             label: 'Image shape',
                             help: isCropped ? 'Crops the image to fit. Use the focal point to choose what stays in view.' : 'Shows the whole image, no cropping.',
