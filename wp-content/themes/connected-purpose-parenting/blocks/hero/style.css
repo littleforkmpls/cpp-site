@@ -93,7 +93,9 @@
         mask-image: linear-gradient(to right, var(--hero-mask));
     }
 
+    /* Row 1 holds the text, so the editor's empty-photo box fills the other column */
     .hero__content {
+        grid-row: 1;
         grid-column: 2;
         align-self: center;
         padding-block: var(--wp--preset--spacing--70);

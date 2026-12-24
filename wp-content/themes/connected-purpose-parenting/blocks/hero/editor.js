@@ -25,12 +25,14 @@
         marginBottom: '16px',
     };
 
-    // Empty photo area in the editor, matching Spotlight's.
+    // Empty photo area in the editor, matching Spotlight's. It sits in the
+    // photo's grid column, not the full-bleed photo area behind the text.
     const PLACEHOLDER_STYLE = {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        height: '100%',
+        minHeight: '320px',
+        marginBlock: 'var(--wp--preset--spacing--60)',
         border: '1px dashed currentColor',
     };
 
@@ -123,22 +125,18 @@
                     el(
                         'div',
                         { className: 'hero__inner' },
-                        el(
-                            'div',
-                            { className: 'hero__media' },
-                            url
-                                ? el('img', {
+                        url
+                            ? el(
+                                  'div',
+                                  { className: 'hero__media' },
+                                  el('img', {
                                       className: 'hero__img',
                                       src: url,
                                       alt: '',
                                       style: { objectPosition: percent(focal.x, 0.5) + ' ' + percent(focal.y, 0.25) },
                                   })
-                                : el(
-                                      'div',
-                                      { style: PLACEHOLDER_STYLE },
-                                      pickButton('Select photo', 'primary')
-                                  )
-                        ),
+                              )
+                            : el('div', { style: PLACEHOLDER_STYLE }, pickButton('Select photo', 'primary')),
                         el('div', innerBlocksProps)
                     )
                 )
