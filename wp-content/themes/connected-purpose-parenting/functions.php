@@ -1,18 +1,15 @@
 <?php
 
 /**
- * Connected Purpose Parenting functions and definitions.
+ * Connected Purpose Parenting theme. Loads every file in inc/.
  *
- * Loads every file in inc/.
- *
- * @link https://developer.wordpress.org/themes/basics/theme-functions/
- *
- * @package WordPress
- * @since Connected Purpose Parenting 1.0
+ * @package Connected_Purpose_Parenting
  */
 
 defined('ABSPATH') || exit;
 
-foreach ((array) glob(__DIR__ . '/inc/*.php') as $cppThemeFile) {
-    require_once $cppThemeFile;
-}
+(static function (): void {
+    foreach ((array) glob(get_parent_theme_file_path('inc/*.php')) as $inc_file) {
+        require_once $inc_file;
+    }
+})();

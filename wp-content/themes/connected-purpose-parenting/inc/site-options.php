@@ -1,17 +1,20 @@
 <?php
 
-defined('ABSPATH') || exit;
-
 /**
- * Appearance → Site Options.
+ * Appearance → Site Options: a tabbed Settings API page for sitewide content.
  *
  * Each feature registers its own tab on admin_init with cpp_site_options_add_tab(),
  * then its settings and sections on cpp_site_options_page($tab).
  * One option per feature, stored as an array.
+ *
+ * @package Connected_Purpose_Parenting
  */
+
+defined('ABSPATH') || exit;
+
 const CPP_SITE_OPTIONS_PAGE = 'cpp-site-options';
 
-add_action('admin_menu', function () {
+add_action('admin_menu', static function (): void {
     add_theme_page(
         'Site Options',
         'Site Options',
@@ -36,9 +39,7 @@ function cpp_site_options_tabs(): array
 {
     $tabs = $GLOBALS['cpp_site_options_tabs'] ?? [];
 
-    uasort($tabs, function ($a, $b) {
-        return $a['order'] <=> $b['order'];
-    });
+    uasort($tabs, static fn (array $a, array $b): int => $a['order'] <=> $b['order']);
 
     return $tabs;
 }
@@ -57,31 +58,31 @@ function cpp_site_options_render(): void
         return;
     }
 
-    $tabs = cpp_site_options_tabs();
+    $options_tabs = cpp_site_options_tabs();
 
-    if (!$tabs) {
+    if (!$options_tabs) {
         return;
     }
 
-    $current = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
+    $options_current = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
 
-    if (!isset($tabs[$current])) {
-        $current = array_key_first($tabs);
+    if (!isset($options_tabs[$options_current])) {
+        $options_current = array_key_first($options_tabs);
     }
 
-    $baseUrl = admin_url('themes.php?page=' . CPP_SITE_OPTIONS_PAGE);
-    $page    = cpp_site_options_page($current);
+    $options_base_url = admin_url('themes.php?page=' . CPP_SITE_OPTIONS_PAGE);
+    $options_page     = cpp_site_options_page($options_current);
     ?>
     <div class="wrap">
         <h1>Site Options</h1>
 
         <nav class="nav-tab-wrapper">
-            <?php foreach ($tabs as $slug => $tab) : ?>
+            <?php foreach ($options_tabs as $options_slug => $options_tab) : ?>
                 <a
-                    href="<?php echo esc_url(add_query_arg('tab', $slug, $baseUrl)); ?>"
-                    class="nav-tab<?php echo $slug === $current ? ' nav-tab-active' : ''; ?>"
-                    <?php echo $slug === $current ? 'aria-current="page"' : ''; ?>
-                ><?php echo esc_html($tab['label']); ?></a>
+                    href="<?php echo esc_url(add_query_arg('tab', $options_slug, $options_base_url)); ?>"
+                    class="nav-tab<?php echo $options_slug === $options_current ? ' nav-tab-active' : ''; ?>"
+                    <?php echo $options_slug === $options_current ? 'aria-current="page"' : ''; ?>
+                ><?php echo esc_html($options_tab['label']); ?></a>
             <?php endforeach; ?>
         </nav>
 
@@ -89,8 +90,8 @@ function cpp_site_options_render(): void
 
         <form action="options.php" method="post">
             <?php
-            settings_fields($page);
-            do_settings_sections($page);
+            settings_fields($options_page);
+            do_settings_sections($options_page);
             submit_button();
             ?>
         </form>
@@ -100,26 +101,26 @@ function cpp_site_options_render(): void
 
 /**
  * Shared field renderer.
- * Args: option, key, type (text|url|date|checkbox|code), description, label_for.
+ * Args: option, key, type (text|url|date|checkbox|textarea|code), description, label_for.
  */
 function cpp_site_options_field(array $args): void
 {
-    $option = $args['option'];
-    $key    = $args['key'];
-    $type   = $args['type'] ?? 'text';
-    $desc   = $args['description'] ?? '';
-    $id     = $args['label_for'];
-    $name   = sprintf('%s[%s]', $option, $key);
-    $value  = cpp_site_option($option, $key);
+    $field_option = $args['option'];
+    $field_key    = $args['key'];
+    $field_type   = $args['type'] ?? 'text';
+    $field_desc   = $args['description'] ?? '';
+    $field_id     = $args['label_for'];
+    $field_name   = sprintf('%s[%s]', $field_option, $field_key);
+    $field_value  = cpp_site_option($field_option, $field_key);
 
-    switch ($type) {
+    switch ($field_type) {
         case 'checkbox':
             printf(
                 '<label><input type="checkbox" id="%s" name="%s" value="1"%s> %s</label>',
-                esc_attr($id),
-                esc_attr($name),
-                checked(!empty($value), true, false),
-                esc_html($desc)
+                esc_attr($field_id),
+                esc_attr($field_name),
+                checked(!empty($field_value), true, false),
+                esc_html($field_desc)
             );
             return;
 
@@ -127,38 +128,38 @@ function cpp_site_options_field(array $args): void
         case 'code':
             printf(
                 '<textarea id="%s" name="%s" rows="%d" class="large-text%s">%s</textarea>',
-                esc_attr($id),
-                esc_attr($name),
-                $type === 'code' ? 6 : 3,
-                $type === 'code' ? ' code' : '',
-                esc_textarea((string) $value)
+                esc_attr($field_id),
+                esc_attr($field_name),
+                $field_type === 'code' ? 6 : 3,
+                $field_type === 'code' ? ' code' : '',
+                esc_textarea((string) $field_value)
             );
             break;
 
         default:
             printf(
                 '<input type="%s" id="%s" name="%s" value="%s" class="%s">',
-                esc_attr($type),
-                esc_attr($id),
-                esc_attr($name),
-                esc_attr((string) $value),
-                $type === 'date' ? '' : 'regular-text'
+                esc_attr($field_type),
+                esc_attr($field_id),
+                esc_attr($field_name),
+                esc_attr((string) $field_value),
+                $field_type === 'date' ? '' : 'regular-text'
             );
     }
 
-    if ($desc !== '') {
-        printf('<p class="description">%s</p>', esc_html($desc));
+    if ($field_desc !== '') {
+        printf('<p class="description">%s</p>', esc_html($field_desc));
     }
 }
 
 /**
  * Read one key from a Site Options section.
  */
-function cpp_site_option(string $option, string $key, $default = '')
+function cpp_site_option(string $option, string $key, mixed $default = ''): mixed
 {
-    $values = get_option($option, []);
+    $option_values = get_option($option, []);
 
-    return is_array($values) && array_key_exists($key, $values) ? $values[$key] : $default;
+    return is_array($option_values) && array_key_exists($key, $option_values) ? $option_values[$key] : $default;
 }
 
 /**
@@ -167,13 +168,13 @@ function cpp_site_option(string $option, string $key, $default = '')
  */
 function cpp_site_options_purge_cache(string $option): void
 {
-    if (strpos($option, 'cpp_') !== 0 || !class_exists('WpeCommon')) {
+    if (!str_starts_with($option, 'cpp_') || !class_exists('WpeCommon')) {
         return;
     }
 
-    foreach (['purge_memcached', 'purge_varnish_cache'] as $method) {
-        if (method_exists('WpeCommon', $method)) {
-            WpeCommon::$method();
+    foreach (['purge_memcached', 'purge_varnish_cache'] as $purge_method) {
+        if (method_exists('WpeCommon', $purge_method)) {
+            WpeCommon::$purge_method();
         }
     }
 }
