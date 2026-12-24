@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       delete_removed:
-        description: "Delete files on the server that aren't in git (theme and plugin folders only)"
+        description: "Delete files on the server that aren't in git (theme folder only)"
         type: boolean
         default: false
 
@@ -20,8 +20,6 @@ jobs:
       WPE_ENV_NAME: "cppmn"
       THEME_LOCAL_PATH: "wp-content/themes/connected-purpose-parenting/"
       THEME_REMOTE_PATH: "wp-content/themes/connected-purpose-parenting/"
-      PLUGIN_LOCAL_PATH: "wp-content/plugins/cpp-custom-blocks/"
-      PLUGIN_REMOTE_PATH: "wp-content/plugins/cpp-custom-blocks/"
       RSYNC_FLAGS: ${{ inputs.delete_removed && '-azvr --inplace --delete --exclude=.*' || '-azvr --inplace --exclude=.*' }}
 
     steps:
@@ -38,17 +36,6 @@ jobs:
           echo "Environment: $WPE_ENV_NAME"
           echo "Delete removed files: ${{ inputs.delete_removed }}"
           echo "Rsync flags: $RSYNC_FLAGS"
-
-      - name: Deploy Plugin
-        uses: wpengine/github-action-wpe-site-deploy@v3
-        with:
-          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
-          WPE_ENV: ${{ env.WPE_ENV_NAME }}
-          SRC_PATH: ${{ env.PLUGIN_LOCAL_PATH }}
-          REMOTE_PATH: ${{ env.PLUGIN_REMOTE_PATH }}
-          FLAGS: ${{ env.RSYNC_FLAGS }}
-          PHP_LINT: TRUE
-          CACHE_CLEAR: FALSE
 
       - name: Setup Node
         uses: actions/setup-node@v5

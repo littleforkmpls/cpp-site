@@ -3,7 +3,6 @@
     <description>PHP CS rules for the CPP theme and plugin</description>
 
     <file>wp-content/themes/connected-purpose-parenting</file>
-    <file>wp-content/plugins/cpp-custom-blocks</file>
 
     <exclude-pattern>*/patterns/*</exclude-pattern>
     <exclude-pattern>*/render.php</exclude-pattern>
