@@ -2,13 +2,14 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "cpp/navigation",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "title": "CPP Navigation",
   "category": "cpp",
   "icon": "menu",
   "description": "Header navigation with a slide-in drawer on smaller screens.",
   "supports": {
-    "html": false
+    "html": false,
+    "multiple": false
   },
   "editorScript": "file:./editor.js",
   "viewScript": "file:./view.js",

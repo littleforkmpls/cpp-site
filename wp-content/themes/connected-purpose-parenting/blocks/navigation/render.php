@@ -1,55 +1,84 @@
 <?php
 
+/**
+ * CPP Navigation: the header menu. A desktop bar above 1100px, and a
+ * slide-in drawer (logo, menu, Clarity Call, social links) at 1100px and
+ * below. view.js finds its parts by the ID and data-site-nav-* attributes.
+ *
+ * @package Connected_Purpose_Parenting
+ */
+
 defined('ABSPATH') || exit;
 
-$cppItems = cpp_menu_get_items('cpp-primary');
+$nav_items = cpp_menu_get_items('cpp-primary');
 
-if (!$cppItems) {
+if (!$nav_items) {
     if (defined('REST_REQUEST') && REST_REQUEST) {
         echo '<p>Assign a menu to "Main navigation" in Appearance → Menus.</p>';
     }
+
     return;
 }
 
-$cppTree     = cpp_menu_tree($cppItems);
-$cppCta      = cpp_nav_cta_html(cpp_nav_get_cta($cppItems));
-$cppSocial   = cpp_social_html(cpp_menu_get_items('cpp-social'));
-$cppDrawerId = wp_unique_id('cpp-nav-drawer-');
-?>
-<div <?php echo get_block_wrapper_attributes(['class' => 'cpp-nav', 'data-cpp-nav' => '']); ?>>
+$nav_tree   = cpp_menu_tree($nav_items);
+$nav_cta    = cpp_nav_cta_html(cpp_nav_get_cta($nav_items));
+$nav_social = cpp_social_html(cpp_menu_get_items('cpp-social'));
 
-    <nav class="cpp-nav__desktop" aria-label="Main">
-        <?php echo cpp_nav_render_list($cppTree); ?>
+// The drawer's logo is a real Logo block, so it brings its own markup and CSS.
+$nav_logo = render_block([
+    'blockName'    => 'cpp/logo',
+    'attrs'        => ['width' => 150, 'textColor' => 'contrast'],
+    'innerBlocks'  => [],
+    'innerHTML'    => '',
+    'innerContent' => [],
+]);
+?>
+<div <?php echo get_block_wrapper_attributes(['class' => 'siteNav', 'id' => 'site-nav']); ?>>
+
+    <nav class="siteNav__desktop" aria-label="Main" data-site-nav-bar>
+        <?php echo cpp_nav_render_list($nav_tree); ?>
     </nav>
 
-    <?php echo $cppCta; ?>
+    <?php echo $nav_cta; ?>
 
-    <button type="button" class="cpp-nav__open" aria-expanded="false" aria-controls="<?php echo esc_attr($cppDrawerId); ?>">
-        <span class="cpp-nav__sr">Menu</span>
+    <button
+        type="button"
+        class="siteNav__open"
+        aria-expanded="false"
+        aria-controls="site-nav-drawer"
+        data-site-nav-open
+    >
+        <span class="isVisuallyHidden">Menu</span>
         <?php echo cpp_blocks_icon('menu'); ?>
     </button>
 
-    <div class="cpp-nav__backdrop" data-cpp-nav-close></div>
+    <div class="siteNav__backdrop" data-site-nav-close></div>
 
-    <div class="cpp-nav__drawer" id="<?php echo esc_attr($cppDrawerId); ?>" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1">
-        <div class="cpp-nav__drawer-head">
-            <a class="cpp-nav__logo" href="<?php echo esc_url(home_url('/')); ?>" rel="home" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>">
-                <?php echo cpp_logo_svg(cpp_logo_attachment_id(), 150); ?>
-            </a>
-            <button type="button" class="cpp-nav__close" data-cpp-nav-close>
-                <span class="cpp-nav__sr">Close menu</span>
+    <div
+        class="siteNav__drawer"
+        id="site-nav-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        tabindex="-1"
+        data-site-nav-drawer
+    >
+        <div class="siteNav__drawer__head">
+            <div class="siteNav__logo"><?php echo $nav_logo; ?></div>
+            <button type="button" class="siteNav__close" data-site-nav-close>
+                <span class="isVisuallyHidden">Close menu</span>
                 <?php echo cpp_blocks_icon('close'); ?>
             </button>
         </div>
 
-        <nav class="cpp-nav__drawer-body" aria-label="Main">
-            <?php echo cpp_nav_render_list($cppTree); ?>
+        <nav class="siteNav__drawer__body" aria-label="Main" data-site-nav-menu>
+            <?php echo cpp_nav_render_list($nav_tree); ?>
         </nav>
 
-        <?php if ($cppCta || $cppSocial) : ?>
-            <div class="cpp-nav__drawer-foot">
-                <?php echo $cppCta; ?>
-                <?php echo $cppSocial; ?>
+        <?php if ($nav_cta !== '' || $nav_social !== '') : ?>
+            <div class="siteNav__drawer__foot">
+                <?php echo $nav_cta; ?>
+                <?php echo $nav_social; ?>
             </div>
         <?php endif; ?>
     </div>

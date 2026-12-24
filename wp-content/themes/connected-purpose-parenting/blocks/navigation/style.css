@@ -1,23 +1,31 @@
+/*
+ * Site Nav
+ * Header navigation: a desktop bar above 1100px, and a slide-in drawer at
+ * 1100px and below. The menu is rendered twice (bar and drawer) with the same
+ * classes, so rules are scoped by container. That and the desktop-first
+ * max-width query are deliberate one-offs for this curated component.
+ */
+
 /* ---------- Base ---------- */
-.cpp-nav {
+.siteNav {
     display: flex;
     align-items: center;
     gap: 2.5rem;
 }
 
-.cpp-nav ul {
+.siteNav ul {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.cpp-nav a:not(.wp-element-button) {
+.siteNav a:not(.wp-element-button) {
     color: inherit;
     text-decoration: none;
 }
 
 /* Zero-specificity reset so every component rule below wins */
-:where(.cpp-nav) button {
+:where(.siteNav) button {
     appearance: none;
     background: none;
     border: 0;
@@ -28,37 +36,25 @@
     cursor: pointer;
 }
 
-.cpp-nav svg {
+.siteNav svg {
     display: block;
 }
 
-.cpp-nav__sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-.cpp-nav__list {
+.siteNav__list {
     text-transform: uppercase;
     letter-spacing: 0.1em;
 }
 
-.cpp-nav__desktop .cpp-nav__list {
+.siteNav__desktop .siteNav__list {
     font-size: var(--wp--preset--font-size--small);
 }
 
 /* ---------- Hover: line draws in from the left (hover-capable devices only) ---------- */
-.cpp-nav__label {
+.siteNav__label {
     position: relative;
 }
 
-.cpp-nav__label::after {
+.siteNav__label::after {
     content: "";
     position: absolute;
     left: 0;
@@ -72,27 +68,27 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .cpp-nav a:hover > .cpp-nav__label::after,
-    .cpp-nav a:focus-visible > .cpp-nav__label::after {
+    .siteNav a:hover > .siteNav__label::after,
+    .siteNav a:focus-visible > .siteNav__label::after {
         transform: scaleX(1);
     }
 }
 
 /* ---------- Desktop ---------- */
-.cpp-nav__desktop .cpp-nav__list {
+.siteNav__desktop .siteNav__list {
     display: flex;
     align-items: center;
     gap: 2rem;
 }
 
-.cpp-nav__desktop .cpp-nav__item {
+.siteNav__desktop .siteNav__item {
     position: relative;
     display: flex;
     align-items: center;
     gap: 0.35rem;
 }
 
-.cpp-nav__desktop .cpp-nav__sub-toggle {
+.siteNav__desktop .siteNav__subToggle {
     width: 20px;
     height: 20px;
     display: inline-flex;
@@ -100,25 +96,25 @@
     justify-content: center;
 }
 
-.cpp-nav__desktop .cpp-nav__icon-plus {
+.siteNav__desktop .icon--plus {
     display: none;
 }
 
-.cpp-nav__desktop .cpp-nav__icon-chevron {
+.siteNav__desktop .icon--chevron {
     transition: transform 0.2s ease;
 }
 
-.cpp-nav__desktop .cpp-nav__sub-toggle[aria-expanded="true"] .cpp-nav__icon-chevron {
+.siteNav__desktop .siteNav__subToggle[aria-expanded="true"] .icon--chevron {
     transform: rotate(180deg);
 }
 
 @media (hover: hover) {
-    .cpp-nav__desktop .cpp-nav__item:hover > .cpp-nav__sub-toggle .cpp-nav__icon-chevron {
+    .siteNav__desktop .siteNav__item:hover > .siteNav__subToggle .icon--chevron {
         transform: rotate(180deg);
     }
 }
 
-.cpp-nav__desktop .cpp-nav__sub-wrap {
+.siteNav__desktop .siteNav__subWrap {
     position: absolute;
     top: 100%;
     left: -1.25rem;
@@ -130,15 +126,15 @@
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
 
-.cpp-nav__desktop .cpp-nav__item:hover > .cpp-nav__sub-wrap,
-.cpp-nav__desktop .cpp-nav__sub-wrap.is-open {
+.siteNav__desktop .siteNav__item:hover > .siteNav__subWrap,
+.siteNav__desktop .siteNav__subWrap.isOpen {
     opacity: 1;
     visibility: visible;
     transform: none;
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
 }
 
-.cpp-nav__desktop .cpp-nav__sub {
+.siteNav__desktop .siteNav__sub {
     min-width: 15rem;
     padding: 0.75rem 0;
     background: var(--wp--preset--color--base);
@@ -146,30 +142,31 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
-.cpp-nav__desktop .cpp-nav__sub .cpp-nav__item {
+.siteNav__desktop .siteNav__sub .siteNav__item {
     display: block;
 }
 
-.cpp-nav__desktop .cpp-nav__sub a {
+.siteNav__desktop .siteNav__sub a {
     display: block;
     padding: 0.55rem 1.25rem;
     white-space: nowrap;
 }
 
 /* ---------- Drawer (hidden above 1100px) ---------- */
-.cpp-nav__open,
-.cpp-nav__backdrop,
-.cpp-nav__drawer {
+.siteNav__open,
+.siteNav__backdrop,
+.siteNav__drawer {
     display: none;
 }
 
+/* Desktop first on purpose: the bar is the base and the drawer takes over at 1100px and below */
 @media (max-width: 1100px) {
-    .cpp-nav__desktop,
-    .cpp-nav > .cpp-nav__cta {
+    .siteNav__desktop,
+    .siteNav > .siteNav__cta {
         display: none;
     }
 
-    .cpp-nav__open {
+    .siteNav__open {
         display: inline-flex;
         width: 44px;
         height: 44px;
@@ -178,7 +175,7 @@
         margin: -10px;
     }
 
-    .cpp-nav__backdrop {
+    .siteNav__backdrop {
         display: block;
         position: fixed;
         inset: 0;
@@ -189,14 +186,14 @@
         transition: opacity 0.3s ease, visibility 0s linear 0.3s;
     }
 
-    .cpp-nav.is-open .cpp-nav__backdrop {
+    .siteNav.isOpen .siteNav__backdrop {
         opacity: 1;
         visibility: visible;
         transition: opacity 0.3s ease, visibility 0s;
     }
 
     /* The whole drawer scrolls, so the footer is never pinned */
-    .cpp-nav__drawer {
+    .siteNav__drawer {
         display: flex;
         flex-direction: column;
         position: fixed;
@@ -216,7 +213,7 @@
         transition: transform 0.3s ease, visibility 0s linear 0.3s;
     }
 
-    .cpp-nav.is-open .cpp-nav__drawer {
+    .siteNav.isOpen .siteNav__drawer {
         transform: none;
         visibility: visible;
         transition: transform 0.3s ease, visibility 0s;
@@ -224,7 +221,7 @@
 }
 
 /* Logo and close stay reachable while the drawer scrolls */
-.cpp-nav__drawer-head {
+.siteNav__drawer__head {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -237,23 +234,17 @@
     border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
 }
 
-.cpp-nav__drawer:focus {
+.siteNav__drawer:focus {
     outline: none;
 }
 
-.cpp-nav__logo,
-.cpp-nav__logo:hover {
+/* The drawer logo is a Logo block; this only places it */
+.siteNav__logo {
     display: block;
-    color: var(--wp--preset--color--contrast);
-}
-
-.cpp-nav__logo .siteLogo__svg {
-    display: block;
-    height: auto;
 }
 
 /* Close X and the + toggles share the same box and right offset so their centers line up */
-.cpp-nav__close {
+.siteNav__close {
     width: 44px;
     height: 44px;
     display: inline-flex;
@@ -263,23 +254,23 @@
 }
 
 /* Grows to fill the drawer, pushing the footer down when there's room */
-.cpp-nav__drawer-body {
+.siteNav__drawer__body {
     flex: 1 0 auto;
     padding: 0.75rem 1.5rem;
 }
 
-.cpp-nav__drawer .cpp-nav__item {
+.siteNav__drawer .siteNav__item {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
 }
 
-.cpp-nav__drawer .cpp-nav__item > a {
+.siteNav__drawer .siteNav__item > a {
     flex: 1;
     padding: 0.85rem 0;
 }
 
-.cpp-nav__drawer .cpp-nav__sub-toggle {
+.siteNav__drawer .siteNav__subToggle {
     width: 44px;
     height: 44px;
     display: inline-flex;
@@ -288,22 +279,22 @@
     margin-right: -10px;
 }
 
-.cpp-nav__drawer .cpp-nav__icon-chevron {
+.siteNav__drawer .icon--chevron {
     display: none;
 }
 
-.cpp-nav__drawer .cpp-nav__icon-plus .v {
+.siteNav__drawer .icon--plus .icon__vertical {
     transform-box: fill-box;
     transform-origin: center;
     transition: transform 0.2s ease;
 }
 
-.cpp-nav__drawer .cpp-nav__sub-toggle[aria-expanded="true"] .v {
+.siteNav__drawer .siteNav__subToggle[aria-expanded="true"] .icon__vertical {
     transform: scaleY(0);
 }
 
 /* Accordion: animates height with grid rows */
-.cpp-nav__drawer .cpp-nav__sub-wrap {
+.siteNav__drawer .siteNav__subWrap {
     flex-basis: 100%;
     display: grid;
     grid-template-rows: 0fr;
@@ -311,13 +302,13 @@
     transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s;
 }
 
-.cpp-nav__drawer .cpp-nav__sub-wrap.is-open {
+.siteNav__drawer .siteNav__subWrap.isOpen {
     grid-template-rows: 1fr;
     visibility: visible;
     transition: grid-template-rows 0.3s ease, visibility 0s;
 }
 
-.cpp-nav__drawer .cpp-nav__sub {
+.siteNav__drawer .siteNav__sub {
     min-height: 0;
     overflow: hidden;
     padding-left: 1rem;
@@ -325,43 +316,43 @@
     letter-spacing: 0.06em;
 }
 
-.cpp-nav__drawer .cpp-nav__sub a {
+.siteNav__drawer .siteNav__sub a {
     padding: 0.6rem 0;
     opacity: 0.8;
 }
 
-.cpp-nav__drawer .cpp-nav__sub > .cpp-nav__item:last-child > a {
+.siteNav__drawer .siteNav__sub > .siteNav__item:last-child > a {
     padding-bottom: 1rem;
 }
 
-.cpp-nav__drawer-foot {
+.siteNav__drawer__foot {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
     padding: 1.25rem 1.5rem 1.75rem;
 }
 
-.cpp-nav__drawer-foot .wp-block-buttons,
-.cpp-nav__drawer-foot .wp-block-button,
-.cpp-nav__drawer-foot .wp-block-button__link {
+.siteNav__drawer__foot .wp-block-buttons,
+.siteNav__drawer__foot .wp-block-button,
+.siteNav__drawer__foot .wp-block-button__link {
     width: 100%;
     box-sizing: border-box;
     text-align: center;
 }
 
-html.cpp-nav-lock {
+html.isScrollLocked {
     overflow: hidden;
 }
 
 /* Editor: render only, no clicking through */
-.editor-styles-wrapper .cpp-nav a,
-.editor-styles-wrapper .cpp-nav button {
+.editor-styles-wrapper .siteNav a,
+.editor-styles-wrapper .siteNav button {
     pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cpp-nav *,
-    .cpp-nav *::after {
+    .siteNav *,
+    .siteNav *::after {
         transition-duration: 0.01ms !important;
     }
 }
