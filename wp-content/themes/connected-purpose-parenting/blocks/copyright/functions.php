@@ -24,8 +24,8 @@ add_action('admin_init', static function (): void {
     }, $footer_page);
 
     $footer_fields = [
-        'copyright_name'  => ['Name', 'text', 'The legal name, such as Sovady Huston Coaching L.L.C.'],
-        'copyright_start' => ['First year', 'number', 'The year the site or business started. Shows as a range, such as 2024–2026.'],
+        'copyright_name'  => ['Name', 'text', 'The legal name of the business.'],
+        'copyright_start' => ['First year', 'number', 'The year the business was started.'],
     ];
 
     foreach ($footer_fields as $footer_key => [$footer_label, $footer_type, $footer_description]) {
