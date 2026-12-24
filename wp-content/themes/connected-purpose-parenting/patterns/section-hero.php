@@ -8,9 +8,7 @@
 
 ?>
 <!-- wp:cpp/hero -->
-<!-- wp:cpp/eyebrow {"level":"h1","textColor":"accent-2"} -->
-<h1 class="wp-block-cpp-eyebrow has-accent-2-color has-text-color">Eyebrow</h1>
-<!-- /wp:cpp/eyebrow -->
+<!-- wp:cpp/eyebrow {"content":"Eyebrow","level":"h1","textColor":"accent-2"} /-->
 
 <!-- wp:heading {"fontSize":"xxx-large"} -->
 <h2 class="wp-block-heading has-xxx-large-font-size">Headline</h2>

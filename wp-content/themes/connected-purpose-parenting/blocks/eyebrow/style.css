@@ -1,9 +1,11 @@
 /*
- * CPP Eyebrow
- * :is(p, h1…h6) lifts specificity above the theme's heading styles,
- * so an h1 eyebrow still looks like an eyebrow.
+ * Eyebrow
+ * A short uppercase label with a rule underneath. Looks the same whatever
+ * its HTML tag. The theme's heading styles are `:root :where(h1)` (0,1,0),
+ * so :is(p, h1…h6) lifts this to 0,1,1 and an h1 eyebrow still looks like
+ * an eyebrow.
  */
-:is(p, h1, h2, h3, h4, h5, h6).wp-block-cpp-eyebrow {
+:is(p, h1, h2, h3, h4, h5, h6).eyebrow {
     font-family: var(--wp--preset--font-family--dm-sans);
     font-size: var(--wp--preset--font-size--small);
     font-weight: 500;
@@ -12,24 +14,33 @@
     text-transform: uppercase;
 }
 
-:is(p, h1, h2, h3, h4, h5, h6).wp-block-cpp-eyebrow::after {
+.eyebrow::after {
     content: "";
     display: block;
     width: 2.5rem;
     height: 2px;
     margin-block-start: 1.25rem;
-    background: currentColor;
+    background-color: currentColor;
 }
 
-:is(p, h1, h2, h3, h4, h5, h6).wp-block-cpp-eyebrow.has-text-align-center::after {
+/* Alignment: the rule follows the text */
+.eyebrow--alignCenter {
+    text-align: center;
+}
+
+.eyebrow--alignCenter::after {
     margin-inline: auto;
 }
 
-:is(p, h1, h2, h3, h4, h5, h6).wp-block-cpp-eyebrow.has-text-align-right::after {
+.eyebrow--alignRight {
+    text-align: right;
+}
+
+.eyebrow--alignRight::after {
     margin-inline-start: auto;
 }
 
 /* Space between the rule and whatever follows (usually the headline) */
-:root :where(.is-layout-flow, .is-layout-constrained) > .wp-block-cpp-eyebrow + * {
+:root :where(.is-layout-flow, .is-layout-constrained) > .eyebrow + * {
     margin-block-start: 1.5rem;
 }

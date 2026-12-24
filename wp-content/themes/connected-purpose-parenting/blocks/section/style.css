@@ -54,7 +54,7 @@
     justify-content: center;
 }
 
-.section--alignCenter .wp-block-cpp-eyebrow::after {
+.section--alignCenter .eyebrow::after {
     margin-inline: auto;
 }
 
@@ -78,7 +78,7 @@
     color: inherit;
 }
 
-.section--dark .wp-block-cpp-eyebrow:not(.has-text-color) {
+.section--dark .eyebrow:not(.has-text-color) {
     color: var(--wp--preset--color--accent-2);
 }
 

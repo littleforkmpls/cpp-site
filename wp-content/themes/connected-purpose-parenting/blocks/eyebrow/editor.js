@@ -13,14 +13,16 @@
         { label: 'Heading 6 (h6)', value: 'h6' },
     ];
 
-    function alignClass(textAlign) {
-        return textAlign ? 'has-text-align-' + textAlign : undefined;
+    function eyebrowClass(textAlign) {
+        return textAlign === 'center' || textAlign === 'right'
+            ? 'eyebrow eyebrow--align' + textAlign.charAt(0).toUpperCase() + textAlign.slice(1)
+            : 'eyebrow';
     }
 
     blocks.registerBlockType('cpp/eyebrow', {
         edit(props) {
             const { attributes, setAttributes } = props;
-            const blockProps = useBlockProps({ className: alignClass(attributes.textAlign) });
+            const blockProps = useBlockProps({ className: eyebrowClass(attributes.textAlign) });
 
             return el(
                 element.Fragment,
@@ -61,17 +63,9 @@
             );
         },
 
-        save(props) {
-            const { attributes } = props;
-            const blockProps = blockEditor.useBlockProps.save({ className: alignClass(attributes.textAlign) });
-
-            return el(
-                RichText.Content,
-                Object.assign({}, blockProps, {
-                    tagName: attributes.level || 'p',
-                    value: attributes.content,
-                })
-            );
+        // Dynamic block: render.php builds the markup, so nothing is saved.
+        save() {
+            return null;
         },
 
         transforms: {
