@@ -1,14 +1,20 @@
 <?php
 
+/**
+ * Logo helpers, shared by the Logo block and the Navigation drawer.
+ *
+ * @package Connected_Purpose_Parenting
+ */
+
 defined('ABSPATH') || exit;
 
 /**
  * The logo attachment: the given ID, or the logo set in Site Identity.
  */
-function cpp_logo_attachment_id(int $mediaId = 0): int
+function cpp_logo_attachment_id(int $media_id = 0): int
 {
-    if ($mediaId) {
-        return $mediaId;
+    if ($media_id) {
+        return $media_id;
     }
 
     return (int) get_option('site_logo') ?: (int) get_theme_mod('custom_logo');
@@ -18,49 +24,49 @@ function cpp_logo_attachment_id(int $mediaId = 0): int
  * An SVG attachment as inline markup that inherits currentColor.
  * Returns '' when the attachment is missing or isn't an SVG.
  */
-function cpp_logo_svg(int $attachmentId, int $width = 0): string
+function cpp_logo_svg(int $attachment_id, int $width = 0): string
 {
-    static $files = [];
+    static $logo_files = [];
 
-    if (!$attachmentId || get_post_mime_type($attachmentId) !== 'image/svg+xml') {
+    if (!$attachment_id || get_post_mime_type($attachment_id) !== 'image/svg+xml') {
         return '';
     }
 
-    if (!isset($files[$attachmentId])) {
-        $path = get_attached_file($attachmentId);
-        $svg  = $path && is_readable($path) ? (string) file_get_contents($path) : '';
+    if (!isset($logo_files[$attachment_id])) {
+        $logo_path = get_attached_file($attachment_id);
+        $logo_svg  = $logo_path && is_readable($logo_path) ? (string) file_get_contents($logo_path) : '';
 
         // Drop the XML prolog, doctype, and comments before the <svg> tag.
-        $start = stripos($svg, '<svg');
-        $svg   = $start === false ? '' : substr($svg, $start);
+        $logo_start = stripos($logo_svg, '<svg');
+        $logo_svg   = $logo_start === false ? '' : substr($logo_svg, $logo_start);
 
         // Safe SVG sanitizes on upload; this is a second guard.
-        if (preg_match('/<script|\son\w+\s*=|javascript:/i', $svg)) {
-            $svg = '';
+        if (preg_match('/<script|\son\w+\s*=|javascript:/i', $logo_svg)) {
+            $logo_svg = '';
         }
 
-        $files[$attachmentId] = $svg;
+        $logo_files[$attachment_id] = $logo_svg;
     }
 
-    if ($files[$attachmentId] === '') {
+    if ($logo_files[$attachment_id] === '') {
         return '';
     }
 
-    $tags = new WP_HTML_Tag_Processor($files[$attachmentId]);
+    $logo_tags = new WP_HTML_Tag_Processor($logo_files[$attachment_id]);
 
-    if (!$tags->next_tag('svg')) {
+    if (!$logo_tags->next_tag('svg')) {
         return '';
     }
 
-    $tags->remove_attribute('width');
-    $tags->remove_attribute('height');
-    $tags->add_class('cpp-logo__svg');
-    $tags->set_attribute('aria-hidden', 'true');
-    $tags->set_attribute('focusable', 'false');
+    $logo_tags->remove_attribute('width');
+    $logo_tags->remove_attribute('height');
+    $logo_tags->add_class('siteLogo__svg');
+    $logo_tags->set_attribute('aria-hidden', 'true');
+    $logo_tags->set_attribute('focusable', 'false');
 
     if ($width > 0) {
-        $tags->set_attribute('style', 'width:' . $width . 'px');
+        $logo_tags->set_attribute('style', 'width:' . $width . 'px');
     }
 
-    return $tags->get_updated_html();
+    return $logo_tags->get_updated_html();
 }

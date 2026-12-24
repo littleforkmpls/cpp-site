@@ -247,7 +247,7 @@
     color: var(--wp--preset--color--contrast);
 }
 
-.cpp-nav__logo .cpp-logo__svg {
+.cpp-nav__logo .siteLogo__svg {
     display: block;
     height: auto;
 }

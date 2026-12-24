@@ -1,14 +1,19 @@
-.cpp-logo {
+/*
+ * Site Logo
+ * The logo SVG takes the text color (set in the block sidebar).
+ */
+.siteLogo {
     line-height: 0;
 }
 
-.cpp-logo__link,
-.cpp-logo__link:hover {
+/* No hover color change: the logo keeps its color */
+.siteLogo__link,
+.siteLogo__link:hover {
     display: inline-block;
     color: inherit;
 }
 
-.cpp-logo__svg {
+.siteLogo__svg {
     display: block;
     max-width: 100%;
     height: auto;

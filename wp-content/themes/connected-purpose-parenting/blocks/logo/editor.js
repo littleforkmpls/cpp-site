@@ -3,6 +3,15 @@
     const { InspectorControls, MediaUpload, MediaUploadCheck, useBlockProps } = blockEditor;
     const { PanelBody, RangeControl, ToggleControl, Button } = components;
 
+    // The logo buttons sit on one row. They're last in the panel, and the
+    // sidebar already spaces the toggle above them, so no margin is needed.
+    const PANEL_ROW_STYLE = {
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: '12px',
+    };
+
     blocks.registerBlockType('cpp/logo', {
         edit(props) {
             const { attributes, setAttributes } = props;
@@ -30,31 +39,35 @@
                             onChange: (isLink) => setAttributes({ isLink }),
                         }),
                         el(
-                            MediaUploadCheck,
-                            null,
-                            el(MediaUpload, {
-                                allowedTypes: ['image/svg+xml'],
-                                value: attributes.mediaId,
-                                onSelect: (media) => setAttributes({ mediaId: media.id }),
-                                render: ({ open }) =>
-                                    el(
-                                        Button,
-                                        { variant: 'secondary', onClick: open },
-                                        attributes.mediaId ? 'Replace SVG' : 'Use a different SVG'
-                                    ),
-                            })
-                        ),
-                        attributes.mediaId
-                            ? el(
-                                  Button,
-                                  {
-                                      variant: 'link',
-                                      isDestructive: true,
-                                      onClick: () => setAttributes({ mediaId: 0 }),
-                                  },
-                                  'Use the Site Identity logo'
-                              )
-                            : null
+                            'div',
+                            { style: PANEL_ROW_STYLE },
+                            el(
+                                MediaUploadCheck,
+                                null,
+                                el(MediaUpload, {
+                                    allowedTypes: ['image/svg+xml'],
+                                    value: attributes.mediaId,
+                                    onSelect: (media) => setAttributes({ mediaId: media.id }),
+                                    render: ({ open }) =>
+                                        el(
+                                            Button,
+                                            { variant: 'secondary', onClick: open },
+                                            attributes.mediaId ? 'Replace SVG' : 'Use a different SVG'
+                                        ),
+                                })
+                            ),
+                            attributes.mediaId
+                                ? el(
+                                      Button,
+                                      {
+                                          variant: 'link',
+                                          isDestructive: true,
+                                          onClick: () => setAttributes({ mediaId: 0 }),
+                                      },
+                                      'Use the Site Identity logo'
+                                  )
+                                : null
+                        )
                     )
                 ),
                 el(
