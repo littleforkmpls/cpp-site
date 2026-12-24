@@ -12,17 +12,18 @@
         ['core/buttons', {}, [['core/button', { text: 'Learn More' }]]],
     ];
 
-    // Sidebar spacing: one even gap between every control in a panel.
-    const PANEL_STYLE = {
-        display: 'grid',
-        gap: '16px',
-    };
-
+    // The sidebar spaces WordPress controls itself; these add the same 16px
+    // below the parts it doesn't (the image buttons and the focal point).
     const PANEL_ROW_STYLE = {
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'center',
         gap: '12px',
+        marginBottom: '16px',
+    };
+
+    const PANEL_SPACER_STYLE = {
+        marginBottom: '16px',
     };
 
     const PLACEHOLDER_STYLE = {
@@ -84,63 +85,63 @@
                         { title: 'Image' },
                         el(
                             'div',
-                            { style: PANEL_STYLE },
-                            el(
-                                'div',
-                                { style: PANEL_ROW_STYLE },
-                                pickButton(attributes.mediaId ? 'Replace image' : 'Select image', 'secondary'),
-                                attributes.mediaId
-                                    ? el(
-                                          Button,
-                                          {
-                                              variant: 'link',
-                                              isDestructive: true,
-                                              onClick: () => setAttributes({ mediaId: 0 }),
-                                          },
-                                          'Remove image'
-                                      )
-                                    : el('p', { style: { margin: 0 } }, 'Without an image, the text shows as one centered column on the site.')
-                            ),
-                            el(SelectControl, {
-                                label: 'Image shape',
-                                help: isCropped ? 'Crops the image to fit. Use the focal point to choose what stays in view.' : 'Shows the whole image, no cropping.',
-                                value: shape,
-                                options: [
-                                    { label: 'Original', value: 'original' },
-                                    { label: 'Portrait (3:4)', value: 'portrait' },
-                                    { label: 'Square (1:1)', value: 'square' },
-                                    { label: 'Landscape (4:3)', value: 'landscape' },
-                                ],
-                                onChange: (imageShape) => setAttributes({ imageShape }),
-                            }),
-                            url && isCropped
-                                ? el(FocalPointPicker, {
+                            { style: PANEL_ROW_STYLE },
+                            pickButton(attributes.mediaId ? 'Replace image' : 'Select image', 'secondary'),
+                            attributes.mediaId
+                                ? el(
+                                      Button,
+                                      {
+                                          variant: 'link',
+                                          isDestructive: true,
+                                          onClick: () => setAttributes({ mediaId: 0 }),
+                                      },
+                                      'Remove image'
+                                  )
+                                : el('p', { style: { margin: 0 } }, 'Without an image, the text shows as one centered column on the site.')
+                        ),
+                        el(SelectControl, {
+                            label: 'Image shape',
+                            help: isCropped ? 'Crops the image to fit. Use the focal point to choose what stays in view.' : 'Shows the whole image, no cropping.',
+                            value: shape,
+                            options: [
+                                { label: 'Original', value: 'original' },
+                                { label: 'Portrait (3:4)', value: 'portrait' },
+                                { label: 'Square (1:1)', value: 'square' },
+                                { label: 'Landscape (4:3)', value: 'landscape' },
+                            ],
+                            onChange: (imageShape) => setAttributes({ imageShape }),
+                        }),
+                        url && isCropped
+                            ? el(
+                                  'div',
+                                  { style: PANEL_SPACER_STYLE },
+                                  el(FocalPointPicker, {
                                       label: 'Focal point',
                                       url: url,
                                       value: focal,
                                       onChange: (focalPoint) => setAttributes({ focalPoint }),
                                   })
-                                : null,
-                            el(SelectControl, {
-                                label: 'Image width',
-                                value: width,
-                                options: [
-                                    { label: 'Small', value: 'small' },
-                                    { label: 'Medium', value: 'medium' },
-                                    { label: 'Large', value: 'large' },
-                                ],
-                                onChange: (imageWidth) => setAttributes({ imageWidth }),
-                            }),
-                            el(SelectControl, {
-                                label: 'Image side',
-                                value: position,
-                                options: [
-                                    { label: 'Left', value: 'left' },
-                                    { label: 'Right', value: 'right' },
-                                ],
-                                onChange: (mediaPosition) => setAttributes({ mediaPosition }),
-                            })
-                        )
+                              )
+                            : null,
+                        el(SelectControl, {
+                            label: 'Image width',
+                            value: width,
+                            options: [
+                                { label: 'Small', value: 'small' },
+                                { label: 'Medium', value: 'medium' },
+                                { label: 'Large', value: 'large' },
+                            ],
+                            onChange: (imageWidth) => setAttributes({ imageWidth }),
+                        }),
+                        el(SelectControl, {
+                            label: 'Image side',
+                            value: position,
+                            options: [
+                                { label: 'Left', value: 'left' },
+                                { label: 'Right', value: 'right' },
+                            ],
+                            onChange: (mediaPosition) => setAttributes({ mediaPosition }),
+                        })
                     )
                 ),
                 el(

@@ -11,12 +11,18 @@
         ['core/buttons', {}, [['core/button', { text: 'Book a Clarity Call' }]]],
     ];
 
+    // The sidebar spaces WordPress controls itself; these add the same 16px
+    // below the parts it doesn't (the photo buttons and the focal point).
     const PANEL_ROW_STYLE = {
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'center',
         gap: '12px',
-        marginBottom: '24px',
+        marginBottom: '16px',
+    };
+
+    const PANEL_SPACER_STYLE = {
+        marginBottom: '16px',
     };
 
     function percent(value, fallback) {
@@ -80,12 +86,16 @@
                                 : null
                         ),
                         url
-                            ? el(FocalPointPicker, {
-                                  label: 'Focal point',
-                                  url: url,
-                                  value: focal,
-                                  onChange: (focalPoint) => setAttributes({ focalPoint }),
-                              })
+                            ? el(
+                                  'div',
+                                  { style: PANEL_SPACER_STYLE },
+                                  el(FocalPointPicker, {
+                                      label: 'Focal point',
+                                      url: url,
+                                      value: focal,
+                                      onChange: (focalPoint) => setAttributes({ focalPoint }),
+                                  })
+                              )
                             : null,
                         el(SelectControl, {
                             label: 'Photo side',
