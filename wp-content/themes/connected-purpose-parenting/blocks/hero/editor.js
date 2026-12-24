@@ -25,6 +25,15 @@
         marginBottom: '16px',
     };
 
+    // Empty photo area in the editor, matching Spotlight's.
+    const PLACEHOLDER_STYLE = {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '100%',
+        border: '1px dashed currentColor',
+    };
+
     function percent(value, fallback) {
         return Math.round((typeof value === 'number' ? value : fallback) * 10000) / 100 + '%';
     }
@@ -42,9 +51,9 @@
             const sizes = media && media.media_details && media.media_details.sizes;
             const url = media ? (sizes && sizes.large ? sizes.large.source_url : media.source_url) : '';
 
-            const blockProps = useBlockProps({ className: 'cpp-hero--media-' + position });
+            const blockProps = useBlockProps({ className: position === 'right' ? 'hero hero--mediaRight' : 'hero' });
             const innerBlocksProps = useInnerBlocksProps(
-                { className: 'cpp-hero__content is-layout-flow' },
+                { className: 'hero__content is-layout-flow' },
                 { template: TEMPLATE, allowedBlocks: ['cpp/eyebrow', 'core/heading', 'core/paragraph', 'core/buttons'] }
             );
 
@@ -113,20 +122,20 @@
                     blockProps,
                     el(
                         'div',
-                        { className: 'cpp-hero__inner' },
+                        { className: 'hero__inner' },
                         el(
                             'div',
-                            { className: 'cpp-hero__media' },
+                            { className: 'hero__media' },
                             url
                                 ? el('img', {
-                                      className: 'cpp-hero__img',
+                                      className: 'hero__img',
                                       src: url,
                                       alt: '',
                                       style: { objectPosition: percent(focal.x, 0.5) + ' ' + percent(focal.y, 0.25) },
                                   })
                                 : el(
                                       'div',
-                                      { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' } },
+                                      { style: PLACEHOLDER_STYLE },
                                       pickButton('Select photo', 'primary')
                                   )
                         ),
