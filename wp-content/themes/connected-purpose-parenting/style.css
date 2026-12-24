@@ -174,32 +174,6 @@ mark {
     color: inherit;
 }
 
-
-/*
- * Content inside themed sections.
- * Element styles assume a light background, so adjust the few that don't
- * adapt on their own.
- */
-
-/* Sand: the inline code chip is sand too, so give it the cream instead */
-.cpp-section--theme-sand :not(pre) > code {
-    background-color: var(--wp--preset--color--base);
-}
-
-/* Dark themes: citations, captions, and separators follow the light text */
-.cpp-section--dark :is(cite, caption, figcaption) {
-    color: color-mix(in srgb, var(--wp--preset--color--base) 70%, transparent);
-}
-
-.cpp-section--dark .wp-block-separator:not(.has-text-color) {
-    color: color-mix(in srgb, var(--wp--preset--color--base) 25%, transparent);
-}
-
-/* Ink: code blocks are ink too, so lift them slightly off the background */
-.cpp-section--theme-ink :is(.wp-block-code, .wp-block-preformatted) {
-    background-color: color-mix(in srgb, var(--wp--preset--color--base) 8%, var(--wp--preset--color--contrast));
-}
-
 /* The footer sits flush against the last section (no cream strip above it) */
 .wp-site-blocks > footer {
     margin-block-start: 0;

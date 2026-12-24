@@ -17,14 +17,17 @@
 
             const blockProps = useBlockProps({
                 className: [
-                    'cpp-section--theme-' + theme,
-                    theme === 'teal' || theme === 'ink' ? 'cpp-section--dark' : '',
-                    'cpp-section--width-' + width,
-                    'cpp-section--align-' + textAlign,
-                ].join(' '),
+                    'section',
+                    theme !== 'light' ? 'section--theme' + theme.charAt(0).toUpperCase() + theme.slice(1) : '',
+                    theme === 'teal' || theme === 'ink' ? 'section--dark' : '',
+                    width === 'wide' ? 'section--widthWide' : '',
+                    textAlign === 'center' ? 'section--alignCenter' : '',
+                ]
+                    .filter(Boolean)
+                    .join(' '),
             });
             const innerBlocksProps = useInnerBlocksProps(
-                { className: 'cpp-section__inner is-layout-flow' },
+                { className: 'section__inner is-layout-flow' },
                 { template: TEMPLATE }
             );
 

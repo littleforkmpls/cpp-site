@@ -1,66 +1,91 @@
 /*
- * CPP Section
- * Full-width band. Theme sets a tested background and text pair; width uses
- * the theme's content and wide sizes; alignment applies to everything inside.
+ * Section
+ * Full-width band. Theme sets a tested background and text pair, width uses
+ * the theme's content and wide sizes, and alignment applies to everything
+ * inside. Defaults: Light, Narrow, Left. Modifiers set the custom properties.
  */
-:root :where(.is-layout-flow, .is-layout-constrained) > .wp-block-cpp-section {
+.section {
+    --section-bgcolor: var(--wp--preset--color--base);
+    --section-color: var(--wp--preset--color--contrast);
+    --section-width: var(--wp--style--global--content-size);
+
+    padding-block: var(--wp--preset--spacing--70);
+    padding-inline: var(--wp--style--root--padding-left, 0) var(--wp--style--root--padding-right, 0);
+    background-color: var(--section-bgcolor);
+    color: var(--section-color);
+}
+
+/* Sections stack flush, without the flow layout's block gap */
+:root :where(.is-layout-flow, .is-layout-constrained) > .section {
     margin-block: 0;
 }
 
-.wp-block-cpp-section {
-    padding-block: var(--wp--preset--spacing--70);
-    padding-inline: var(--wp--style--root--padding-left, 0) var(--wp--style--root--padding-right, 0);
+.section__inner {
+    max-width: var(--section-width);
+    margin-inline: auto;
 }
 
-/* Themes */
-.cpp-section--theme-light {
-    background-color: var(--wp--preset--color--base);
-    color: var(--wp--preset--color--contrast);
+/* Theme */
+.section--themeSand {
+    --section-bgcolor: var(--wp--preset--color--accent-3);
 }
 
-.cpp-section--theme-sand {
-    background-color: var(--wp--preset--color--accent-3);
-    color: var(--wp--preset--color--contrast);
+.section--themeTeal {
+    --section-bgcolor: var(--wp--preset--color--accent-1);
+    --section-color: var(--wp--preset--color--base);
 }
 
-.cpp-section--theme-teal {
-    background-color: var(--wp--preset--color--accent-1);
-    color: var(--wp--preset--color--base);
-}
-
-.cpp-section--theme-ink {
-    background-color: var(--wp--preset--color--contrast);
-    color: var(--wp--preset--color--base);
-}
-
-/* Dark themes: links follow the text color, and the eyebrow turns amber */
-.cpp-section--dark a:where(:not(.wp-element-button)) {
-    color: inherit;
-}
-
-.cpp-section--dark .wp-block-cpp-eyebrow:not(.has-text-color) {
-    color: var(--wp--preset--color--accent-2);
+.section--themeInk {
+    --section-bgcolor: var(--wp--preset--color--contrast);
+    --section-color: var(--wp--preset--color--base);
 }
 
 /* Width */
-.cpp-section__inner {
-    max-width: var(--wp--style--global--content-size);
-    margin-inline: auto;
+.section--widthWide {
+    --section-width: var(--wp--style--global--wide-size);
 }
 
-.cpp-section--width-wide .cpp-section__inner {
-    max-width: var(--wp--style--global--wide-size);
-}
-
-/* Center alignment: text, buttons, and the eyebrow rule */
-.cpp-section--align-center .cpp-section__inner {
+/* Alignment: text, buttons, and the eyebrow rule */
+.section--alignCenter .section__inner {
     text-align: center;
 }
 
-.cpp-section--align-center .wp-block-buttons {
+.section--alignCenter .wp-block-buttons {
     justify-content: center;
 }
 
-.cpp-section--align-center .wp-block-cpp-eyebrow::after {
+.section--alignCenter .wp-block-cpp-eyebrow::after {
     margin-inline: auto;
 }
+
+/*
+ * Content inside themed sections. Element styles assume a light background,
+ * so these adjust the few that don't adapt on their own.
+ */
+
+/* Sand: the inline code chip is sand too, so it goes cream */
+.section--themeSand :not(pre) > code {
+    background-color: var(--wp--preset--color--base);
+}
+
+/* Ink: code blocks are ink too, so they lift slightly off the background */
+.section--themeInk :is(.wp-block-code, .wp-block-preformatted) {
+    background-color: color-mix(in srgb, var(--wp--preset--color--base) 8%, var(--wp--preset--color--contrast));
+}
+
+/* Dark: links follow the text color, and an eyebrow with no color turns amber */
+.section--dark a:where(:not(.wp-element-button)) {
+    color: inherit;
+}
+
+.section--dark .wp-block-cpp-eyebrow:not(.has-text-color) {
+    color: var(--wp--preset--color--accent-2);
+}
+
+/* Dark: citations, captions, and separators follow the light text */
+.section--dark :is(cite, caption, figcaption) {
+    color: color-mix(in srgb, var(--wp--preset--color--base) 70%, transparent);
+}
+
+.section--dark .wp-block-separator:not(.has-text-color) {
+    color: color-mix(in
