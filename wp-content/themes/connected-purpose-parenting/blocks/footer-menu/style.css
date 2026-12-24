@@ -46,9 +46,7 @@
 
 .footerNav__heading[aria-current="page"],
 .footerNav__link[aria-current="page"] {
-    opacity: 1;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+
 }
 
 /* a.footerNav__heading: label-only headings are spans and don't react to hover */
