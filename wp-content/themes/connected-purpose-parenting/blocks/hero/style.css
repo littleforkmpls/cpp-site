@@ -129,6 +129,7 @@
     }
 }
 
+/* One-off breakpoints, tuned by eye: the photo's far-edge fade on wide screens */
 @media (min-width: 1280px) {
     .hero__img {
         --hero-edge-fade: 240px;
