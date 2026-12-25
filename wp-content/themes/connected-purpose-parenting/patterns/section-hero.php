@@ -8,19 +8,19 @@
 
 ?>
 <!-- wp:cpp/hero -->
-<!-- wp:cpp/eyebrow {"content":"Eyebrow","level":"h1","textColor":"accent-2"} /-->
+<!-- wp:cpp/eyebrow {"content":"Eyebrow text","level":"h1","textColor":"accent-2"} /-->
 
 <!-- wp:heading {"fontSize":"xxx-large"} -->
-<h2 class="wp-block-heading has-xxx-large-font-size">Headline</h2>
+<h2 class="wp-block-heading has-xxx-large-font-size">Hero Headline</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>A sentence or two about this page.</p>
+<p>A short paragraph that supports the headline. Add a sentence or two of detail to give the reader context.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://connectedpurposeparenting.cohere.live/claritycall/sessions" target="_blank" rel="noopener">Book a Clarity Call</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button">Learn More</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->

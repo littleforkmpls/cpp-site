@@ -4,8 +4,8 @@
     const { PanelBody, SelectControl } = components;
 
     const TEMPLATE = [
-        ['core/heading', { content: 'Section heading' }],
-        ['core/paragraph', { content: 'Write a paragraph or two here. Add lists, quotes, images, or buttons below as needed.' }],
+        ['core/heading', { content: 'Content Headline' }],
+        ['core/paragraph', { content: 'A short paragraph that supports the headline. Add a sentence or two of detail to give the reader context.' }],
     ];
 
     blocks.registerBlockType('cpp/section', {

@@ -5,10 +5,10 @@
     const { useSelect } = data;
 
     const TEMPLATE = [
-        ['cpp/eyebrow', { content: 'Eyebrow', level: 'h1', textColor: 'accent-2' }],
-        ['core/heading', { level: 2, fontSize: 'xxx-large', content: 'Headline' }],
-        ['core/paragraph', { content: 'A sentence or two about this page.' }],
-        ['core/buttons', {}, [['core/button', { text: 'Book a Clarity Call' }]]],
+        ['cpp/eyebrow', { content: 'Eyebrow text', level: 'h1', textColor: 'accent-2' }],
+        ['core/heading', { level: 2, fontSize: 'xxx-large', content: 'Hero Headline' }],
+        ['core/paragraph', { content: 'A short paragraph that supports the headline. Add a sentence or two of detail to give the reader context.' }],
+        ['core/buttons', {}, [['core/button', { text: 'Learn More' }]]],
     ];
 
     // The sidebar spaces WordPress controls itself; these add the same 16px

@@ -7,8 +7,8 @@
     const ALLOWED_BLOCKS = ['cpp/eyebrow', 'core/heading', 'core/paragraph', 'core/list', 'core/buttons'];
 
     const TEMPLATE = [
-        ['core/heading', { level: 2, content: 'Spotlight heading' }],
-        ['core/paragraph', { content: 'A short paragraph about the person, book, or program in focus.' }],
+        ['core/heading', { level: 2, content: 'Spotlight Headline' }],
+        ['core/paragraph', { content: 'A short paragraph that supports the headline. Add a sentence or two of detail to give the reader context.' }],
         ['core/buttons', {}, [['core/button', { text: 'Learn More' }]]],
     ];
 

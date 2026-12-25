@@ -9,10 +9,10 @@
 ?>
 <!-- wp:cpp/section -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Section heading</h2>
+<h2 class="wp-block-heading">Content Headline</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Write a paragraph or two here. Add lists, quotes, images, or buttons below as needed.</p>
+<p>A short paragraph that supports the headline. Add a sentence or two of detail to give the reader context.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:cpp/section -->
