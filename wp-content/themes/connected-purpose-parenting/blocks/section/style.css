@@ -40,6 +40,14 @@
     --section-color: var(--wp--preset--color--base);
 }
 
+/* Same theme back to back: the second drops its top padding so they read as one band */
+.section--themeLight + .section--themeLight,
+.section--themeSand + .section--themeSand,
+.section--themeTeal + .section--themeTeal,
+.section--themeInk + .section--themeInk {
+    padding-block-start: 0;
+}
+
 /* Width */
 .section--widthWide {
     --section-width: var(--wp--style--global--wide-size);

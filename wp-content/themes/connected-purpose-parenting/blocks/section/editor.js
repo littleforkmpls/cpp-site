@@ -18,7 +18,7 @@
             const blockProps = useBlockProps({
                 className: [
                     'section',
-                    theme !== 'light' ? 'section--theme' + theme.charAt(0).toUpperCase() + theme.slice(1) : '',
+                    'section--theme' + theme.charAt(0).toUpperCase() + theme.slice(1),
                     theme === 'teal' || theme === 'ink' ? 'section--dark' : '',
                     width === 'wide' ? 'section--widthWide' : '',
                     textAlign === 'center' ? 'section--alignCenter' : '',

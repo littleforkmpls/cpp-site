@@ -2,7 +2,7 @@
 
 /**
  * CPP Section: a full-width band with a theme, width, and alignment.
- * Defaults (Light, Narrow, Left) add no modifier.
+ * Theme always adds a modifier; Width and Alignment defaults (Narrow, Left) don't.
  *
  * @package Connected_Purpose_Parenting
  */
@@ -13,11 +13,7 @@ $section_theme  = in_array($attributes['theme'] ?? '', ['sand', 'teal', 'ink'], 
 $section_wide   = ($attributes['width'] ?? '') === 'wide';
 $section_center = ($attributes['textAlign'] ?? '') === 'center';
 
-$section_classes = ['section'];
-
-if ($section_theme !== 'light') {
-    $section_classes[] = 'section--theme' . ucfirst($section_theme);
-}
+$section_classes = ['section', 'section--theme' . ucfirst($section_theme)];
 
 if (in_array($section_theme, ['teal', 'ink'], true)) {
     $section_classes[] = 'section--dark';
