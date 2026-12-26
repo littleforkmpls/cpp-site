@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/testimonial",
+  "version": "1.0.0",
+  "title": "CPP Testimonial",
+  "category": "cpp",
+  "icon": "format-quote",
+  "description": "One client quote with their name.",
+  "parent": ["cpp/testimonials"],
+  "attributes": {
+    "quote": {
+      "type": "string",
+      "default": ""
+    },
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "detail": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

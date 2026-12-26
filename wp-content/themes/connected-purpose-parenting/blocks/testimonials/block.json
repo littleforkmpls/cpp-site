@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/testimonials",
+  "version": "1.0.0",
+  "title": "CPP Testimonials",
+  "category": "cpp",
+  "icon": "format-quote",
+  "description": "Quotes from clients, shown one at a time with arrows.",
+  "parent": ["cpp/section"],
+  "allowedBlocks": ["cpp/testimonial"],
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./editor.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}
