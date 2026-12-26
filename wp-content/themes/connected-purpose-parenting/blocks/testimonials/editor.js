@@ -111,7 +111,7 @@
                     el(
                         Button,
                         {
-                            variant: 'secondary',
+                            variant: 'primary',
                             onClick: () => insertBlock(blocks.createBlock('cpp/testimonial'), order.length, clientId),
                         },
                         'Add testimonial'
