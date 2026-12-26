@@ -1,7 +1,7 @@
 /*
  * Testimonials
- * Quotes shown one at a time, inside a Section. The row scrolls sideways
- * with snap points, so phones swipe natively; the arrows scroll it too.
+ * Quotes shown one at a time, inside a Section. view.js slides the track
+ * with a transform, follows a drag, and loops using a copy at each end.
  * Every slide stretches to the tallest, so the arrows never move.
  * Mobile: arrows below the quote. From 782px: arrows at the sides.
  */
@@ -15,26 +15,40 @@
     align-items: center;
 }
 
+/* Vertical scrolling stays with the browser; view.js handles sideways drags */
 .testimonials__viewport {
     grid-area: view;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    overflow: hidden;
+    touch-action: pan-y;
 }
 
-.testimonials__viewport::-webkit-scrollbar {
-    display: none;
+.testimonials__viewport.isDragging {
+    cursor: grabbing;
+    user-select: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .testimonials__viewport {
-        scroll-behavior: smooth;
-    }
+/* One quote mark for the slider, so it stays put while the quotes move */
+.testimonials__viewport::before {
+    content: "\201C";
+    display: block;
+    margin-block-end: -1.25rem;
+    color: var(--wp--preset--color--accent-2);
+    font-family: var(--wp--preset--font-family--lora);
+    font-size: 5rem;
+    line-height: 1;
+    text-align: center;
 }
 
+/* Easing and speed match Splide's defaults */
 .testimonials__track {
     display: flex;
+    transition: transform 400ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonials__track {
+        transition: none;
+    }
 }
 
 /* Arrows: a 44px touch area */
@@ -47,9 +61,10 @@
     padding: 0;
     color: inherit;
     background: none;
-    border: 1px solid currentColor;
+    border: 1.5px solid currentColor;
     border-radius: 50%;
     cursor: pointer;
+    transition: opacity 150ms ease;
 }
 
 .testimonials__arrow .icon {
@@ -77,7 +92,7 @@
 
 @media (hover: hover) {
     .testimonials__arrow:hover {
-        border-color: var(--wp--preset--color--accent-2);
+        opacity: 0.6;
     }
 }
 
@@ -96,7 +111,7 @@
 
 /*
  * Testimonial
- * One quote in the site's Quote look: Lora italic under an amber mark.
+ * One quote in the site's Quote look: Lora italic.
  * The size modifiers come from render.php, based on the quote's length.
  */
 .testimonial {
@@ -108,7 +123,6 @@
     justify-content: center;
     margin: 0;
     text-align: center;
-    scroll-snap-align: start;
 }
 
 .testimonial--sizeLarge {
@@ -128,16 +142,6 @@
     line-height: 1.3;
 }
 
-.testimonial__quote::before {
-    content: "\201C";
-    display: block;
-    margin-block-end: -1.25rem;
-    color: var(--wp--preset--color--accent-2);
-    font-size: 5rem;
-    font-style: normal;
-    line-height: 1;
-}
-
 .testimonial__quote p {
     margin: 0;
 }
@@ -152,13 +156,4 @@
 
 .testimonial__name {
     font-weight: 600;
-}
-
-/* Editor: no slider, so the quotes stack for editing */
-.testimonials__track.block-editor-block-list__layout {
-    display: block;
-}
-
-.testimonials__track.block-editor-block-list__layout > .testimonial + .testimonial {
-    margin-block-start: var(--wp--preset--spacing--50);
 }
