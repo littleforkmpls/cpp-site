@@ -59,15 +59,6 @@
                                 { label: 'Wide', value: 'wide' },
                             ],
                             onChange: (value) => setAttributes({ width: value }),
-                        }),
-                        el(SelectControl, {
-                            label: 'Alignment',
-                            value: textAlign,
-                            options: [
-                                { label: 'Left', value: 'left' },
-                                { label: 'Center', value: 'center' },
-                            ],
-                            onChange: (value) => setAttributes({ textAlign: value }),
                         })
                     )
                 ),
