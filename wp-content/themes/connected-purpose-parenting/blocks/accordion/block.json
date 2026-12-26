@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/accordion",
+  "version": "1.0.0",
+  "title": "CPP Accordion",
+  "category": "cpp",
+  "icon": "list-view",
+  "description": "Items that open to show more. Can be marked as an FAQ for search engines.",
+  "parent": ["cpp/section"],
+  "allowedBlocks": ["cpp/accordion-item"],
+  "attributes": {
+    "faqSchema": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}
