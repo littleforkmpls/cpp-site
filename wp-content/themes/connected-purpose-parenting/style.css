@@ -191,3 +191,110 @@ mark {
 .wp-site-blocks > footer {
     margin-block-start: 0;
 }
+
+
+/*
+ * Shared objects
+ * Layout pieces any block can use. They live here, not in a block, so they
+ * load everywhere (front end and editor) without one block borrowing
+ * another's CSS.
+ */
+
+/*
+ * Card
+ * One link holding an image, a meta line (like a date), and a title.
+ * The image is 3:2; without one, the area is sand.
+ * Horizontal: image beside text from 782px, with a bigger title.
+ */
+.card {
+    --card-title: var(--wp--preset--font-size--x-large);
+}
+
+.card--layoutHorizontal {
+    --card-title: var(--wp--preset--font-size--xx-large);
+}
+
+.card__link {
+    display: grid;
+    gap: var(--wp--preset--spacing--30);
+    color: inherit;
+    text-decoration: none;
+}
+
+.card__media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background-color: var(--wp--preset--color--accent-3);
+}
+
+.card__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card__body {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.card__meta {
+    font-size: var(--wp--preset--font-size--small);
+}
+
+.card__title {
+    margin: 0;
+    font-size: var(--card-title);
+    line-height: 1.25;
+}
+
+@media (hover: hover) {
+    .card__link:hover .card__title {
+        text-decoration: underline;
+    }
+}
+
+@media (min-width: 782px) {
+    .card--layoutHorizontal .card__link {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: var(--wp--preset--spacing--60);
+        align-items: center;
+    }
+}
+
+/*
+ * Collection
+ * A responsive grid of items (usually cards).
+ * One column, two from 782px, three from 1101px.
+ */
+.collection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+}
+
+@media (min-width: 782px) {
+    .collection {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1101px) {
+    .collection {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/*
+ * Pager
+ * Newer and Older links. Newer sits left, Older right, even when alone.
+ */
+.pager {
+    display: flex;
+    justify-content: space-between;
+}
+
+.pager__link--older {
+    margin-inline-start: auto;
+}
