@@ -50,7 +50,7 @@ function cpp_articles_lead_sticky(): int
  * Without one: page 1 shows 13, and later pages show 12, offset past page 1.
  */
 add_action('pre_get_posts', static function (WP_Query $query): void {
-    if (is_admin() || !$query->is_main_query()) {
+    if (is_admin() || !$query->is_main_query() || $query->is_feed()) {
         return;
     }
 
