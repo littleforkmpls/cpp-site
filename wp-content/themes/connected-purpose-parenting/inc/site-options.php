@@ -101,7 +101,8 @@ function cpp_site_options_render(): void
 
 /**
  * Shared field renderer.
- * Args: option, key, type (text|url|date|checkbox|textarea|code), description, label_for.
+ * Args: option, key, type (text|url|date|checkbox|textarea|code|image), description, label_for.
+ * An image field stores the attachment ID; assets/js/site-options.js opens the media picker.
  */
 function cpp_site_options_field(array $args): void
 {
@@ -133,6 +134,26 @@ function cpp_site_options_field(array $args): void
                 $field_type === 'code' ? 6 : 3,
                 $field_type === 'code' ? ' code' : '',
                 esc_textarea((string) $field_value)
+            );
+            break;
+
+        case 'image':
+            $field_image_id = (int) $field_value;
+
+            printf(
+                '<div data-cpp-image-field><input type="hidden" id="%s" name="%s" value="%s">',
+                esc_attr($field_id),
+                esc_attr($field_name),
+                esc_attr($field_image_id ? (string) $field_image_id : '')
+            );
+            printf(
+                '<div data-cpp-image-preview>%s</div>',
+                $field_image_id ? wp_get_attachment_image($field_image_id, 'medium', false, ['style' => 'display: block; max-width: 300px; height: auto; margin-bottom: 8px;']) : ''
+            );
+            printf(
+                '<button type="button" class="button" data-cpp-image-select>%s</button> <button type="button" class="button-link button-link-delete" data-cpp-image-remove%s>Remove</button></div>',
+                $field_image_id ? 'Replace image' : 'Select image',
+                $field_image_id ? '' : ' hidden'
             );
             break;
 
@@ -181,3 +202,23 @@ function cpp_site_options_purge_cache(string $option): void
 
 add_action('added_option', 'cpp_site_options_purge_cache');
 add_action('updated_option', 'cpp_site_options_purge_cache');
+
+/**
+ * The media picker for image fields, on the Site Options page only.
+ */
+add_action('admin_enqueue_scripts', static function (string $hook_suffix): void {
+    if ($hook_suffix !== 'appearance_page_' . CPP_SITE_OPTIONS_PAGE) {
+        return;
+    }
+
+    $options_script = 'assets/js/site-options.js';
+
+    wp_enqueue_media();
+    wp_enqueue_script(
+        'cpp-site-options',
+        get_theme_file_uri($options_script),
+        [],
+        (string) filemtime(get_theme_file_path($options_script)),
+        true
+    );
+});
