@@ -2,7 +2,7 @@
     const el = element.createElement;
     const { RichText, useBlockProps, useInnerBlocksProps, InnerBlocks } = blockEditor;
 
-    // Same as the plus in inc/icons.php.
+    // Same as the plus in inc/theme-icons.php.
     const PLUS = el(
         'svg',
         {

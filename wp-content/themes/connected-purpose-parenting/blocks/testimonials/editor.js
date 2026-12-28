@@ -15,7 +15,7 @@
         ['cpp/testimonial', STARTER],
     ];
 
-    // Same as the chevron in inc/icons.php.
+    // Same as the chevron in inc/theme-icons.php.
     const CHEVRON = el(
         'svg',
         {

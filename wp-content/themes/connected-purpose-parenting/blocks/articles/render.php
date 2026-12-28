@@ -4,7 +4,7 @@
  * CPP Articles: the posts on an article archive, in a Light, Wide Section.
  * Page 1 opens with a horizontal lead card (the sticky post on Articles,
  * when there is one), then a collection of 12 cards. Later pages are a
- * collection of 12. Counts and the sticky post are set in inc/articles.php.
+ * collection of 12. Counts and the sticky post are set in inc/theme-query-mods.php.
  * Uses the shared .card, .collection, and .pager objects, each in its own slot.
  *
  * @package Connected_Purpose_Parenting
