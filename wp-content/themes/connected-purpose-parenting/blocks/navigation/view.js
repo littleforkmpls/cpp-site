@@ -92,7 +92,7 @@
     const open = (e) => {
         root.classList.add('isOpen');
         openBtn.setAttribute('aria-expanded', 'true');
-        document.documentElement.classList.add('isScrollLocked');
+        document.documentElement.classList.add('isLocked');
 
         // Keyboard (Enter/Space) reports detail 0: jump to the first link.
         // Tap or click: focus the panel itself, so no focus ring shows.
@@ -111,7 +111,7 @@
 
         root.classList.remove('isOpen');
         openBtn.setAttribute('aria-expanded', 'false');
-        document.documentElement.classList.remove('isScrollLocked');
+        document.documentElement.classList.remove('isLocked');
 
         if (returnFocus) {
             openBtn.focus();
