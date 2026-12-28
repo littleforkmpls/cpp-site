@@ -13,6 +13,5 @@
     "multiple": false
   },
   "editorScript": "file:./editor.js",
-  "style": ["file:./style.css", "cpp-section-style"],
   "render": "file:./render.php"
 }

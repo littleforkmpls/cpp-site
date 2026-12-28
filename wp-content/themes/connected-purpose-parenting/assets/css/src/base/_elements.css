@@ -1,0 +1,89 @@
+/* -------------------------------------------------
+ title: Elements
+ section: Base
+
+ notes: Sitewide element defaults. Runs alongside theme.json's element styles.
+---------------------------------------------------- */
+
+/*
+ * Link styles
+ * https://github.com/WordPress/gutenberg/issues/42319
+ */
+a {
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: .1em;
+}
+
+/*
+ * Progressive enhancement to reduce widows and orphans
+ * https://github.com/WordPress/gutenberg/issues/55190
+ */
+blockquote, caption, figcaption, p {
+    text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+}
+
+/* Wrap long lines in preformatted text instead of scrolling */
+:where(pre) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Soft hover transitions for links and buttons, skipped for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+    a,
+    .wp-element-button {
+        transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+}
+
+/* Monospace wherever code shows up */
+pre,
+code,
+kbd,
+samp {
+    font-family: var(--wp--preset--font-family--monospace);
+}
+
+:not(pre) > :is(code, kbd, samp) {
+    font-size: 0.9em;
+}
+
+/* Inline code as a small chip */
+:not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background-color: var(--wp--preset--color--accent-3);
+    color: var(--wp--preset--color--contrast);
+}
+
+/* Variables read as placeholders */
+var {
+    font-style: italic;
+}
+
+dd + dd {
+    margin-block-start: 0.25rem;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    margin-inline-start: 1.7rem;
+}
+
+/* Random Elemental adjustments */
+address {
+    font-style: normal;
+}
+
+mark {
+    padding-inline: 0.1em;
+    background-color: color-mix(in srgb, var(--wp--preset--color--accent-2) 35%, transparent);
+    color: inherit;
+}

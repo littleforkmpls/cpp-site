@@ -13,6 +13,5 @@
   },
   "editorScript": "file:./editor.js",
   "viewScript": "file:./view.js",
-  "style": ["file:./style.css", "cpp-social-links-style"],
   "render": "file:./render.php"
 }

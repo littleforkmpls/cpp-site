@@ -1,0 +1,9 @@
+/* -------------------------------------------------
+ title: Accessibility
+ section: Base
+---------------------------------------------------- */
+
+/* Use the browser's native focus ring */
+.wp-site-blocks *:focus {
+    outline: revert;
+}

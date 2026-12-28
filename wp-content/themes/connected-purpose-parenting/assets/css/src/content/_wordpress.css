@@ -1,0 +1,72 @@
+/* -------------------------------------------------
+ title: WordPress
+ section: Content
+
+ notes: Core block and WordPress-generated markup.
+---------------------------------------------------- */
+
+/*
+ * Change the position of the more block on the front, by making it a block level element.
+ * https://github.com/WordPress/gutenberg/issues/65934
+*/
+.more-link {
+    display: block;
+}
+
+/* Lists: light space between items, shallow indent */
+.wp-block-list {
+    padding-inline-start: 1.7rem;
+}
+
+.wp-block-list > li + li,
+.wp-block-list li > :is(ul, ol) {
+    margin-block-start: 0.25rem;
+}
+
+/* Table Block Styles */
+.wp-block-table {
+    overflow-x: auto; /* Scroll sideways only when a table can't fit */
+}
+
+.wp-block-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.wp-block-table table :is(th, td) {
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    text-align: left;
+    vertical-align: top;
+}
+
+.wp-block-table table :is(th, td):first-child {
+    padding-inline-start: 0;
+}
+
+.wp-block-table table :is(th, td):last-child {
+    padding-inline-end: 0;
+}
+
+.wp-block-table table thead {
+    border-bottom: 0;
+}
+
+.wp-block-table table thead th {
+    border-bottom: 2px solid currentColor;
+}
+
+.wp-block-table :is(caption, figcaption) {
+    caption-side: bottom;
+    margin-top: 0;
+    padding-top: 8px;
+    color: var(--wp--preset--color--accent-4);
+    font-size: var(--wp--preset--font-size--small);
+    text-align: left;
+}
+
+/* The footer sits flush against the last section (no cream strip above it) */
+.wp-site-blocks > footer {
+    margin-block-start: 0;
+}

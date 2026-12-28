@@ -13,6 +13,5 @@
     "multiple": false
   },
   "editorScript": "file:./editor.js",
-  "style": "cpp-hero-style",
   "render": "file:./render.php"
 }

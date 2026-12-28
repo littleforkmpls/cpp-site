@@ -1,0 +1,27 @@
+/* -------------------------------------------------
+ title: Collection
+ section: Layouts
+---------------------------------------------------- */
+
+/*
+ * Collection
+ * A responsive grid of items (usually cards).
+ * One column, two from 782px, three from 1101px.
+ */
+.collection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+}
+
+@media (min-width: 782px) {
+    .collection {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1101px) {
+    .collection {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

@@ -1,33 +1,38 @@
 <?php
 
 /**
- * Stylesheets for the front end and the editor.
+ * Stylesheets for the front end and the editor. All CSS lives in
+ * assets/css/src and is bundled by the deploy (Lightning CSS) into
+ * assets/css/dist/app.css. Blocks don't carry their own CSS.
  *
  * @package Connected_Purpose_Parenting
  */
 
 defined('ABSPATH') || exit;
 
+const CPP_APP_CSS = 'assets/css/dist/app.css';
+
 /**
- * The editor canvas gets the theme CSS, so blocks look the same there.
+ * The editor canvas gets the same CSS, so blocks look the same there.
  */
 add_action('after_setup_theme', static function (): void {
-    add_editor_style('style.css');
+    add_editor_style(CPP_APP_CSS);
 });
 
 /**
- * The front end uses style.min.css when the deploy has built it,
- * otherwise style.css. Versioned by file time.
+ * The front end. Versioned by file time.
  */
 add_action('wp_enqueue_scripts', static function (): void {
-    $enqueue_file = file_exists(get_parent_theme_file_path('style.min.css')) ? 'style.min.css' : 'style.css';
-    $enqueue_path = get_parent_theme_file_path($enqueue_file);
+    $enqueue_path = get_parent_theme_file_path(CPP_APP_CSS);
+
+    if (!file_exists($enqueue_path)) {
+        return;
+    }
 
     wp_enqueue_style(
         'connected-purpose-parenting-style',
-        get_parent_theme_file_uri($enqueue_file),
+        get_parent_theme_file_uri(CPP_APP_CSS),
         [],
         (string) filemtime($enqueue_path)
     );
-    wp_style_add_data('connected-purpose-parenting-style', 'path', $enqueue_path);
 });
