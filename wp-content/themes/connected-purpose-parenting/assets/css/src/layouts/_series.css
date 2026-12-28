@@ -1,0 +1,15 @@
+/* -------------------------------------------------
+ title: Series
+ section: Layouts
+
+ notes: Items in a row that wrap.
+---------------------------------------------------- */
+.series {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.series--nowrap {
+    flex-wrap: nowrap;
+}

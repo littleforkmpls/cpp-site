@@ -3,10 +3,6 @@
  section: Components
 ---------------------------------------------------- */
 
-/*
- * Pager
- * Newer and Older links. Newer sits left, Older right, even when alone.
- */
 .pager {
     display: flex;
     justify-content: space-between;

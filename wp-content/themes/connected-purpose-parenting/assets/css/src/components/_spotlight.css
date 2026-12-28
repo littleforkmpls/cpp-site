@@ -1,10 +1,7 @@
-/*
- * Spotlight
- * An image beside text, inside a Section. The section sets the theme and
- * overall width; this sets the two columns and how much the image gets.
- * Mobile: one column, image on top. From 782px: side by side.
- * Defaults: Original shape (no crop), Medium width, image on the left.
- */
+/* -------------------------------------------------
+ title: Spotlight
+ section: Components
+---------------------------------------------------- */
 .spotlight {
     --spotlight-media: 5fr;
     --spotlight-text: 7fr;
@@ -15,12 +12,12 @@
     align-items: center;
 }
 
-/* Lets the image size itself against its column (cqi) */
+/* size the image against its column (cqi) */
 .spotlight__media {
     container-type: inline-size;
 }
 
-/* Original: never cropped, and never taller than Portrait would be */
+/* original: no crop, never taller than portrait */
 .spotlight__img {
     display: block;
     width: 100%;
@@ -33,12 +30,12 @@
     max-width: 40rem;
 }
 
-/* Set the buttons apart as the action, like the hero */
+/* set the buttons apart */
 .spotlight__content > .wp-block-buttons {
     margin-block-start: 2.5rem;
 }
 
-/* Shape: cropped around the focal point */
+/* shape */
 .spotlight--shapePortrait .spotlight__img {
     aspect-ratio: 3 / 4;
     object-fit: cover;
@@ -54,7 +51,7 @@
     object-fit: cover;
 }
 
-/* Width: how much of the row the image gets from 782px */
+/* width */
 .spotlight--widthSmall {
     --spotlight-media: 1fr;
     --spotlight-text: 2fr;
@@ -71,7 +68,7 @@
         gap: var(--wp--preset--spacing--60);
     }
 
-    /* Image on the right. It stays first in the HTML, so it's on top on mobile. */
+    /* image on the right (stays first in the html for mobile) */
     .spotlight--mediaRight {
         grid-template-columns: minmax(0, var(--spotlight-text)) minmax(0, var(--spotlight-media));
     }
@@ -81,7 +78,7 @@
     }
 }
 
-/* No image: one centered column at the reading width. After the media query so it wins there too. */
+/* no image (after the media query so it wins there too) */
 .spotlight--noMedia {
     grid-template-columns: minmax(0, var(--wp--style--global--content-size));
     justify-content: center;

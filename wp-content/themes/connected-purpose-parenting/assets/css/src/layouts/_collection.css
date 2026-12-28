@@ -3,11 +3,6 @@
  section: Layouts
 ---------------------------------------------------- */
 
-/*
- * Collection
- * A responsive grid of items (usually cards).
- * One column, two from 782px, three from 1101px.
- */
 .collection {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

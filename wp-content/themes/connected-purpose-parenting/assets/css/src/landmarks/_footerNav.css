@@ -1,8 +1,7 @@
-/*
- * Footer Nav
- * Columns of links from the "Footer links" menu: a heading over a list, or
- * a column of headings.
- */
+/* -------------------------------------------------
+ title: Footer Nav
+ section: Landmarks
+---------------------------------------------------- */
 .footerNav {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
@@ -49,7 +48,7 @@
 
 }
 
-/* a.footerNav__heading: label-only headings are spans and don't react to hover */
+/* label-only headings are spans */
 @media (hover: hover) and (pointer: fine) {
     a.footerNav__heading:hover,
     .footerNav__link:hover {
@@ -59,7 +58,7 @@
     }
 }
 
-/* Editor: render only, no clicking through */
+/* editor: no clicking through */
 .editor-styles-wrapper .footerNav a {
     pointer-events: none;
 }

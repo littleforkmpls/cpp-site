@@ -1,0 +1,28 @@
+/* -------------------------------------------------
+ title: Typography
+ section: Utilities
+---------------------------------------------------- */
+.isUnderlined {
+    text-decoration: underline !important;
+}
+
+.isNotUnderlined {
+    text-decoration: none !important;
+}
+
+.isBold {
+    font-weight: 700 !important;
+}
+
+.isItalics {
+    font-style: italic !important;
+}
+
+.isCentered {
+    text-align: center !important;
+}
+
+.isBalancedText,
+.hasBalancedText {
+    text-wrap: balance;
+}

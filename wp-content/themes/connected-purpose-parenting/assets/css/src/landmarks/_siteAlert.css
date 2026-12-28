@@ -1,7 +1,7 @@
-/*
- * Site Alert
- * The announcement bar: teal, small uppercase cream text, amber links.
- */
+/* -------------------------------------------------
+ title: Site Alert
+ section: Landmarks
+---------------------------------------------------- */
 .siteAlert {
     padding: 0.7rem var(--wp--style--root--padding-right, 1.5rem) 0.7rem var(--wp--style--root--padding-left, 1.5rem);
     background-color: var(--wp--preset--color--accent-1);
@@ -17,7 +17,7 @@
     text-transform: uppercase;
 }
 
-/* Links come from the Site Options message, so they're styled as content */
+/* links in the message */
 .siteAlert__message a {
     margin-left: 0.5em;
     color: var(--wp--preset--color--accent-2);
@@ -32,7 +32,7 @@
     }
 }
 
-/* Editor only: a note when the alert is off, and links that don't navigate */
+/* editor only */
 .siteAlert__placeholder {
     margin: 0;
     padding: 0.5rem 1rem;

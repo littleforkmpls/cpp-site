@@ -1,9 +1,7 @@
-/*
- * Section
- * Full-width band. Theme sets a tested background and text pair, width uses
- * the theme's content and wide sizes, and alignment applies to everything
- * inside. Defaults: Light, Narrow, Left. Modifiers set the custom properties.
- */
+/* -------------------------------------------------
+ title: Section
+ section: Layouts
+---------------------------------------------------- */
 .section {
     --section-bgcolor: var(--wp--preset--color--base);
     --section-color: var(--wp--preset--color--contrast);
@@ -15,7 +13,7 @@
     color: var(--section-color);
 }
 
-/* Sections stack flush, without the flow layout's block gap */
+/* stack flush */
 :root :where(.is-layout-flow, .is-layout-constrained) > .section {
     margin-block: 0;
 }
@@ -25,7 +23,7 @@
     margin-inline: auto;
 }
 
-/* Theme */
+/* theme */
 .section--themeSand {
     --section-bgcolor: var(--wp--preset--color--accent-3);
 }
@@ -40,7 +38,7 @@
     --section-color: var(--wp--preset--color--base);
 }
 
-/* Same theme back to back: the second drops its top padding so they read as one band */
+/* same theme back to back reads as one band */
 .section--themeLight + .section--themeLight,
 .section--themeSand + .section--themeSand,
 .section--themeTeal + .section--themeTeal,
@@ -48,12 +46,12 @@
     padding-block-start: 0;
 }
 
-/* Width */
+/* width */
 .section--widthWide {
     --section-width: var(--wp--style--global--wide-size);
 }
 
-/* Alignment: text, buttons, and the eyebrow rule */
+/* alignment */
 .section--alignCenter .section__inner {
     text-align: center;
 }
@@ -66,22 +64,19 @@
     margin-inline: auto;
 }
 
-/*
- * Content inside themed sections. Element styles assume a light background,
- * so these adjust the few that don't adapt on their own.
- */
+/* content inside themed sections */
 
-/* Sand: the inline code chip is sand too, so it goes cream */
+/* sand: code chip goes cream */
 .section--themeSand :not(pre) > code {
     background-color: var(--wp--preset--color--base);
 }
 
-/* Ink: code blocks are ink too, so they lift slightly off the background */
+/* ink: code blocks lift off the background */
 .section--themeInk :is(.wp-block-code, .wp-block-preformatted) {
     background-color: color-mix(in srgb, var(--wp--preset--color--base) 8%, var(--wp--preset--color--contrast));
 }
 
-/* Dark: links follow the text color, and an eyebrow with no color turns amber */
+/* dark: links follow the text, eyebrow turns amber */
 .section--dark a:where(:not(.wp-element-button)) {
     color: inherit;
 }
@@ -90,7 +85,7 @@
     color: var(--wp--preset--color--accent-2);
 }
 
-/* Dark: citations, captions, and separators follow the light text */
+/* dark: citations, captions, and separators */
 .section--dark :is(cite, caption, figcaption) {
     color: color-mix(in srgb, var(--wp--preset--color--base) 70%, transparent);
 }

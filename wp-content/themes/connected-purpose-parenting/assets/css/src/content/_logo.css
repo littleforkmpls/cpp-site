@@ -1,12 +1,12 @@
-/*
- * Site Logo
- * The logo SVG takes the text color (set in the block sidebar).
- */
+/* -------------------------------------------------
+ title: Site Logo
+ section: Content
+---------------------------------------------------- */
 .siteLogo {
     line-height: 0;
 }
 
-/* No hover color change: the logo keeps its color */
+/* no hover color change */
 .siteLogo__link,
 .siteLogo__link:hover {
     display: inline-block;

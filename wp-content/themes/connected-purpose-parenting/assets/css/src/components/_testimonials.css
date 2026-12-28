@@ -1,10 +1,7 @@
-/*
- * Testimonials
- * Quotes shown one at a time, inside a Section. view.js slides the track
- * with a transform, follows a drag, and loops using a copy at each end.
- * Every slide stretches to the tallest, so the arrows never move.
- * Mobile: arrows below the quote. From 782px: arrows at the sides.
- */
+/* -------------------------------------------------
+ title: Testimonials
+ section: Components
+---------------------------------------------------- */
 .testimonials {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -15,7 +12,7 @@
     align-items: center;
 }
 
-/* Vertical scrolling stays with the browser; view.js handles sideways drags */
+/* view.js handles sideways drags */
 .testimonials__viewport {
     grid-area: view;
     overflow: hidden;
@@ -27,7 +24,7 @@
     user-select: none;
 }
 
-/* One quote mark for the slider, so it stays put while the quotes move */
+/* one fixed quote mark */
 .testimonials__viewport::before {
     content: "\201C";
     display: block;
@@ -40,7 +37,7 @@
     text-align: center;
 }
 
-/* Easing and speed match Splide's defaults */
+/* splide's easing and speed */
 .testimonials__track {
     display: flex;
     transition: transform 400ms cubic-bezier(0.25, 1, 0.5, 1);
@@ -52,13 +49,13 @@
     }
 }
 
-/* Each slide is one full-width cell; the grid lets the quote fill its height */
+/* one full-width cell per slide */
 .testimonials__slide {
     display: grid;
     flex: 0 0 100%;
 }
 
-/* Arrows: a 44px touch area */
+/* arrows */
 .testimonials__arrow {
     display: grid;
     place-items: center;
@@ -116,11 +113,10 @@
     }
 }
 
-/*
- * Testimonial
- * One quote in the site's Quote look: Lora italic.
- * The size modifiers come from render.php, based on the quote's length.
- */
+/* -------------------------------------------------
+ title: Testimonial
+ section: Components
+---------------------------------------------------- */
 .testimonial {
     --testimonial-size: var(--wp--preset--font-size--x-large);
 

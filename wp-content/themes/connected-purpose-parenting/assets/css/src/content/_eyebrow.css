@@ -1,10 +1,9 @@
-/*
- * Eyebrow
- * A short uppercase label with a rule underneath. Looks the same whatever
- * its HTML tag. The theme's heading styles are `:root :where(h1)` (0,1,0),
- * so :is(p, h1…h6) lifts this to 0,1,1 and an h1 eyebrow still looks like
- * an eyebrow.
- */
+/* -------------------------------------------------
+ title: Eyebrow
+ section: Content
+
+ notes: the :is() bump beats the theme's heading styles when it's an h1
+---------------------------------------------------- */
 :is(p, h1, h2, h3, h4, h5, h6).eyebrow {
     font-family: var(--wp--preset--font-family--dm-sans);
     font-size: var(--wp--preset--font-size--small);
@@ -23,7 +22,7 @@
     background-color: currentColor;
 }
 
-/* Alignment: the rule follows the text */
+/* alignment */
 .eyebrow--alignCenter {
     text-align: center;
 }
@@ -40,7 +39,7 @@
     margin-inline-start: auto;
 }
 
-/* Space between the rule and whatever follows (usually the headline) */
+/* space before the next block */
 :root :where(.is-layout-flow, .is-layout-constrained) > .eyebrow + * {
     margin-block-start: 1.5rem;
 }

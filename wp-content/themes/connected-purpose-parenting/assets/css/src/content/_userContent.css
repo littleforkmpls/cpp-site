@@ -2,13 +2,10 @@
  title: User Content
  section: Content
 
- notes: Rhythm inside WordPress content slots (.is-layout-flow / .is-layout-constrained), where Sovady's blocks live.
+ notes: wordpress content slots (.is-layout-flow / .is-layout-constrained)
 ---------------------------------------------------- */
 
-/*
- * Headings: more space above than below.
- * Skipped when a heading opens its container, or follows another heading or an eyebrow.
- */
+/* headings (skipped when first, or after a heading or eyebrow) */
 :root :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3, h4, h5, h6):not(:first-child, .eyebrow, :is(h1, h2, h3, h4, h5, h6, .eyebrow) + *) {
     margin-block-start: 2.25rem;
 }
@@ -17,7 +14,7 @@
     margin-block-start: 1.2rem;
 }
 
-/* Separator: equal space above and below */
+/* separator */
 :root :where(.is-layout-flow, .is-layout-constrained) > hr.wp-block-separator {
     margin-block: 2.25rem;
 }

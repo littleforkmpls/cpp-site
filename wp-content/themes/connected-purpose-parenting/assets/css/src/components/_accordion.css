@@ -1,18 +1,15 @@
-/*
- * Accordion
- * A list of native <details>, inside a Section. Independent: each item
- * opens and closes on its own, with no JS. Rules match the table rules
- * and separator (20% of the text color), so they work on every theme.
- */
+/* -------------------------------------------------
+ title: Accordion
+ section: Components
+---------------------------------------------------- */
 .accordion {
     border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
 
-/*
- * Accordion Item
- * The title is the <summary>, Lora at the H4 size with a +/− at the right.
- * The +/− follows the native [open] attribute.
- */
+/* -------------------------------------------------
+ title: Accordion Item
+ section: Components
+---------------------------------------------------- */
 .accordionItem {
     margin: 0;
     border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
@@ -32,7 +29,7 @@
     cursor: pointer;
 }
 
-/* Hides Safari's built-in triangle */
+/* hide safari's triangle */
 .accordionItem__title::-webkit-details-marker {
     display: none;
 }

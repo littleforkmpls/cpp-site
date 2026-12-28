@@ -1,7 +1,7 @@
-/*
- * Legal Nav
- * A single wrapping row of links from the "Legal links" menu.
- */
+/* -------------------------------------------------
+ title: Legal Nav
+ section: Landmarks
+---------------------------------------------------- */
 .legalNav__list {
     display: flex;
     flex-wrap: wrap;
@@ -15,7 +15,7 @@
     color: inherit;
 }
 
-/* Editor: render only, no clicking through */
+/* editor: no clicking through */
 .editor-styles-wrapper .legalNav__link {
     pointer-events: none;
 }

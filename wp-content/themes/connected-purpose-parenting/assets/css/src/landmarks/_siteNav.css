@@ -1,12 +1,12 @@
-/*
- * Site Nav
- * Header navigation: a desktop bar above 1100px, and a slide-in drawer at
- * 1100px and below. The menu is rendered twice (bar and drawer) with the same
- * classes, so rules are scoped by container. That and the desktop-first
- * max-width query are deliberate one-offs for this curated component.
- */
+/* -------------------------------------------------
+ title: Site Nav
+ section: Landmarks
 
-/* ---------- Base ---------- */
+ notes: the menu renders twice (bar and drawer) with the same classes, so
+ rules are scoped by container, and the media query is desktop first
+---------------------------------------------------- */
+
+/* base */
 .siteNav {
     display: flex;
     align-items: center;
@@ -24,7 +24,7 @@
     text-decoration: none;
 }
 
-/* Zero-specificity reset so every component rule below wins */
+/* zero-specificity reset */
 :where(.siteNav) button {
     appearance: none;
     background: none;
@@ -49,7 +49,7 @@
     font-size: var(--wp--preset--font-size--small);
 }
 
-/* ---------- Hover: line draws in from the left (hover-capable devices only) ---------- */
+/* hover line draws in from the left */
 .siteNav__label {
     position: relative;
 }
@@ -74,7 +74,7 @@
     }
 }
 
-/* ---------- Desktop ---------- */
+/* desktop */
 .siteNav__desktop .siteNav__list {
     display: flex;
     align-items: center;
@@ -152,14 +152,14 @@
     white-space: nowrap;
 }
 
-/* ---------- Drawer (hidden above 1100px) ---------- */
+/* drawer (hidden above 1100px) */
 .siteNav__open,
 .siteNav__backdrop,
 .siteNav__drawer {
     display: none;
 }
 
-/* Desktop first on purpose: the bar is the base and the drawer takes over at 1100px and below */
+/* desktop first on purpose */
 @media (max-width: 1100px) {
     .siteNav__desktop,
     .siteNav > .siteNav__cta {
@@ -192,7 +192,7 @@
         transition: opacity 0.3s ease, visibility 0s;
     }
 
-    /* The whole drawer scrolls, so the footer is never pinned */
+    /* the whole drawer scrolls */
     .siteNav__drawer {
         display: flex;
         flex-direction: column;
@@ -220,7 +220,7 @@
     }
 }
 
-/* Logo and close stay reachable while the drawer scrolls */
+/* sticky head */
 .siteNav__drawer__head {
     position: sticky;
     top: 0;
@@ -238,12 +238,12 @@
     outline: none;
 }
 
-/* The drawer logo is a Logo block; this only places it */
+/* the logo is a Logo block */
 .siteNav__logo {
     display: block;
 }
 
-/* Close X and the + toggles share the same box and right offset so their centers line up */
+/* close and + toggles share a box so their centers line up */
 .siteNav__close {
     width: 44px;
     height: 44px;
@@ -253,7 +253,7 @@
     margin-right: -10px;
 }
 
-/* Grows to fill the drawer, pushing the footer down when there's room */
+/* grows to push the footer down */
 .siteNav__drawer__body {
     flex: 1 0 auto;
     padding: 0.75rem 1.5rem;
@@ -293,7 +293,7 @@
     transform: scaleY(0);
 }
 
-/* Accordion: animates height with grid rows */
+/* accordion (animates grid rows) */
 .siteNav__drawer .siteNav__subWrap {
     flex-basis: 100%;
     display: grid;
@@ -344,7 +344,7 @@ html.isScrollLocked {
     overflow: hidden;
 }
 
-/* Editor: render only, no clicking through */
+/* editor: no clicking through */
 .editor-styles-wrapper .siteNav a,
 .editor-styles-wrapper .siteNav button {
     pointer-events: none;

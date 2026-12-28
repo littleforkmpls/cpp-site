@@ -1,13 +1,12 @@
-/*
- * Social Links
- * A row of official platform icons in the text color. Also used in the nav
- * drawer, which loads this stylesheet.
- */
+/* -------------------------------------------------
+ title: Social Links
+ section: Content
+---------------------------------------------------- */
 .socialLinks {
     display: flex;
     gap: 0.75rem;
     margin: 0;
-    margin-inline-start: -7px; /* Lines the first icon's mark up with the text edge (the 36px box pads it) */
+    margin-inline-start: -7px; /* line the first icon up with the text edge */
     padding: 0;
     list-style: none;
 }
@@ -21,7 +20,7 @@
     color: inherit;
 }
 
-/* Editor: render only, no clicking through */
+/* editor: no clicking through */
 .editor-styles-wrapper .socialLinks__link {
     pointer-events: none;
 }

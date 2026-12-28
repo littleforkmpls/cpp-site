@@ -1,9 +1,7 @@
-/*
- * Articles
- * The posts on an article archive, inside a Light, Wide Section (Section's
- * markup and CSS). Its slots hold the shared objects: __lead (a horizontal
- * card), __bd (a collection), __ft (a pager). This only spaces the slots.
- */
+/* -------------------------------------------------
+ title: Articles
+ section: Components
+---------------------------------------------------- */
 .articles {
     display: grid;
     gap: var(--wp--preset--spacing--60);

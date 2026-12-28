@@ -1,17 +1,14 @@
-/*
- * Hero
- * Full-width band. On mobile the photo sits on top, edge to edge, fading
- * down into the text. From 782px the photo runs from the browser edge and
- * slips behind the text, fading into the band. Without a photo it's a
- * text-only header band.
- */
+/* -------------------------------------------------
+ title: Hero
+ section: Landmarks
+---------------------------------------------------- */
 .hero {
     position: relative;
     overflow: hidden;
     padding-inline: var(--wp--style--root--padding-left, 0) var(--wp--style--root--padding-right, 0);
 }
 
-/* Teal with cream text unless a color is picked in the sidebar */
+/* teal with cream text unless a color is picked */
 .hero:not(.has-background) {
     background-color: var(--wp--preset--color--accent-1);
 }
@@ -27,7 +24,7 @@
     margin-inline: auto;
 }
 
-/* Negative margins pull the photo out to the browser edges */
+/* pull the photo out to the browser edges */
 .hero__media {
     position: relative;
     height: clamp(340px, 60vw, 460px);
@@ -43,14 +40,14 @@
     mask-image: linear-gradient(to bottom, #000 55%, transparent);
 }
 
-/* The eyebrow sits on solid color, below the photo's fade */
+/* eyebrow sits below the photo's fade */
 .hero__content {
     position: relative;
     max-width: 40rem;
     padding-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--70);
 }
 
-/* Group the headline with its text, and set the buttons apart as the action */
+/* group the headline with its text, set the buttons apart */
 .hero__content > .wp-block-heading + p {
     margin-block-start: 1rem;
 }
@@ -59,7 +56,7 @@
     margin-block-start: 2.5rem;
 }
 
-/* No photo: text only */
+/* no photo */
 .hero--noMedia .hero__content {
     max-width: 720px;
     padding-block: var(--wp--preset--spacing--70);
@@ -72,11 +69,7 @@
         min-height: 540px;
     }
 
-    /*
-     * The photo is positioned against the whole band, not the wide width.
-     * It ends at 58% and starts at the browser edge, until it would be wider
-     * than 900px; past that, it stops short of the edge and that side fades.
-     */
+    /* photo runs to the browser edge, capped at 900px */
     .hero__media {
         position: absolute;
         inset: 0 42% 0 max(0px, calc(58% - 900px));
@@ -84,7 +77,7 @@
         margin-inline: 0;
     }
 
-    /* The far edge only fades once the photo stops short of the browser edge */
+    /* far edge fades once the photo stops short of the edge */
     .hero__img {
         --hero-edge-fade: 0px;
         --hero-mask: transparent 0, rgb(0 0 0 / 0.3) calc(var(--hero-edge-fade) * 0.35), rgb(0 0 0 / 0.75) calc(var(--hero-edge-fade) * 0.7), #000 var(--hero-edge-fade), #000 45%, rgb(0 0 0 / 0.5) 68%, transparent 90%;
@@ -93,7 +86,7 @@
         mask-image: linear-gradient(to right, var(--hero-mask));
     }
 
-    /* Row 1 holds the text, so the editor's empty-photo box fills the other column */
+    /* row 1 holds the text so the editor's photo box fills the other column */
     .hero__content {
         grid-row: 1;
         grid-column: 2;
@@ -101,7 +94,7 @@
         padding-block: var(--wp--preset--spacing--70);
     }
 
-    /* Photo on the right: mirror the photo, the fade, and the text column */
+    /* photo on the right */
     .hero--mediaRight .hero__inner {
         grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
@@ -129,7 +122,7 @@
     }
 }
 
-/* One-off breakpoints, tuned by eye: the photo's far-edge fade on wide screens */
+/* one-off breakpoints, tuned by eye */
 @media (min-width: 1280px) {
     .hero__img {
         --hero-edge-fade: 240px;

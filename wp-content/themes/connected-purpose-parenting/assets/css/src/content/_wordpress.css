@@ -1,19 +1,14 @@
 /* -------------------------------------------------
  title: WordPress
  section: Content
-
- notes: Core block and WordPress-generated markup.
 ---------------------------------------------------- */
 
-/*
- * Change the position of the more block on the front, by making it a block level element.
- * https://github.com/WordPress/gutenberg/issues/65934
-*/
+/* more block */
 .more-link {
     display: block;
 }
 
-/* Lists: light space between items, shallow indent */
+/* lists */
 .wp-block-list {
     padding-inline-start: 1.7rem;
 }
@@ -23,9 +18,9 @@
     margin-block-start: 0.25rem;
 }
 
-/* Table Block Styles */
+/* tables */
 .wp-block-table {
-    overflow-x: auto; /* Scroll sideways only when a table can't fit */
+    overflow-x: auto; /* scroll only when it can't fit */
 }
 
 .wp-block-table table {
@@ -66,7 +61,7 @@
     text-align: left;
 }
 
-/* The footer sits flush against the last section (no cream strip above it) */
+/* footer flush against the last section */
 .wp-site-blocks > footer {
     margin-block-start: 0;
 }

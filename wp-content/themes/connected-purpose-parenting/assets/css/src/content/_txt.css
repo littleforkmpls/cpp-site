@@ -1,0 +1,135 @@
+/* -------------------------------------------------
+ title: Text
+ section: Content
+---------------------------------------------------- */
+/* default */
+.txt {
+    color:              var(--txt-color, var(--default-text-color));
+    font-family:        var(--txt-font-family, var(--default-font-family));
+    font-size:          var(--txt-font-size, var(--default-font-size));
+    line-height:        var(--txt-line-height, var(--default-line-height));
+    font-weight:        var(--txt-font-weight, var(--default-font-weight));
+    font-style:         var(--txt-font-style, var(--default-font-style));
+    letter-spacing:     var(--txt-letter-spacing, var(--default-letter-spacing));
+    text-decoration:    var(--txt-decoration, none);
+    text-align:         var(--txt-align, start);
+    text-wrap:          var(--txt-wrap, wrap);
+    text-transform:     var(--txt-transform, none);
+    max-width:          var(--txt-maxsize, none);
+}
+
+/* family */
+.txt--sans  { --txt-font-family: var(--font-family-sans); }
+.txt--serif { --txt-font-family: var(--font-family-serif); }
+.txt--mono  { --txt-font-family: var(--font-family-monospace); }
+
+/* static sizes */
+.txt--14 { --txt-font-size: var(--text-static-size-14); }
+
+/* fluid sizes */
+.txt--md  { --txt-font-size: var(--text-fluid-size-body); }
+.txt--lg  { --txt-font-size: var(--text-fluid-size-h4); }
+.txt--xl  { --txt-font-size: var(--text-fluid-size-h3); }
+.txt--2xl { --txt-font-size: var(--text-fluid-size-h2); }
+.txt--3xl { --txt-font-size: var(--text-fluid-size-h1); }
+
+/* color */
+.txt--cream    { --txt-color: var(--color-brand-cream); }
+.txt--ink      { --txt-color: var(--color-brand-ink); }
+.txt--teal     { --txt-color: var(--color-brand-teal); }
+.txt--amber    { --txt-color: var(--color-brand-amber); }
+.txt--sand     { --txt-color: var(--color-brand-sand); }
+.txt--gray     { --txt-color: var(--color-brand-gray); }
+.txt--tealDeep { --txt-color: var(--color-brand-tealDeep); }
+.txt--white    { --txt-color: var(--color-white); }
+.txt--inherit  { --txt-color: inherit; }
+
+/* weights */
+.txt--w400 { --txt-font-weight: 400; }
+.txt--w500 { --txt-font-weight: 500; }
+.txt--w600 { --txt-font-weight: 600; }
+.txt--w700 { --txt-font-weight: 700; }
+
+/* letter spacing */
+.txt--ls-0    { --txt-letter-spacing: normal; }
+.txt--ls-wide { --txt-letter-spacing: var(--ls-wide); }
+
+/* line-height */
+.txt--lh-one  { --txt-line-height: var(--lh-one); }
+.txt--lh-xs   { --txt-line-height: var(--lh-xs); }
+.txt--lh-sm   { --txt-line-height: var(--lh-sm); }
+.txt--lh-md   { --txt-line-height: var(--lh-md); }
+.txt--lh-lg   { --txt-line-height: var(--lh-lg); }
+.txt--lh-xl   { --txt-line-height: var(--lh-xl); }
+.txt--lh-copy { --txt-line-height: var(--lh-copy); }
+
+/* alignment */
+.txt--align-start  { --txt-align: start; }
+.txt--align-center { --txt-align: center; }
+.txt--align-end    { --txt-align: end; }
+
+/* wrap */
+.txt--balance { --txt-wrap: balance; }
+.txt--pretty  { --txt-wrap: pretty; }
+
+/* transform */
+.txt--uppercase { --txt-transform: uppercase; }
+
+/* -------------------------------------------------
+ title: Heading, Paragraph, & Title Presets
+ section: Content
+---------------------------------------------------- */
+.txt--h1 {
+    --txt-font-family: var(--font-family-serif);
+    --txt-font-size: var(--text-fluid-size-h1);
+    --txt-font-weight: 500;
+    --txt-line-height: var(--lh-xs);
+    --txt-wrap: balance;
+}
+
+.txt--h2 {
+    --txt-font-family: var(--font-family-serif);
+    --txt-font-size: var(--text-fluid-size-h2);
+    --txt-font-weight: 500;
+    --txt-line-height: var(--lh-sm);
+    --txt-wrap: balance;
+}
+
+.txt--h3 {
+    --txt-font-family: var(--font-family-serif);
+    --txt-font-size: var(--text-fluid-size-h3);
+    --txt-font-weight: 500;
+    --txt-line-height: var(--lh-md);
+    --txt-wrap: balance;
+}
+
+.txt--h4 {
+    --txt-font-family: var(--font-family-serif);
+    --txt-font-size: var(--text-fluid-size-h4);
+    --txt-font-weight: 500;
+    --txt-line-height: var(--lh-lg);
+    --txt-wrap: balance;
+}
+
+.txt--t1 {
+    --txt-font-family: var(--font-family-sans);
+    --txt-font-size: var(--text-static-size-14);
+    --txt-font-weight: 500;
+    --txt-line-height: var(--lh-xl);
+    --txt-transform: uppercase;
+    --txt-letter-spacing: var(--ls-wide);
+}
+
+.txt--p1 {
+    --txt-font-family: var(--font-family-sans);
+    --txt-font-size: var(--text-fluid-size-body);
+    --txt-line-height: var(--lh-copy);
+    --txt-font-weight: 400;
+}
+
+.txt--p2 {
+    --txt-font-family: var(--font-family-sans);
+    --txt-font-size: var(--text-static-size-14);
+    --txt-line-height: var(--lh-xl);
+    --txt-font-weight: 400;
+}

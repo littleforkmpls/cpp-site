@@ -3,12 +3,6 @@
  section: Components
 ---------------------------------------------------- */
 
-/*
- * Card
- * One link holding an image, a meta line (like a date), and a title.
- * The image is 3:2; without one, the area is sand.
- * Horizontal: image beside text from 782px, with a bigger title.
- */
 .card {
     --card-title: var(--wp--preset--font-size--x-large);
 }

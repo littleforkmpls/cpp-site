@@ -1,0 +1,48 @@
+/* -------------------------------------------------
+ title: Stack
+ section: Layouts
+
+ notes: The default vertical rhythm between siblings.
+---------------------------------------------------- */
+.stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    --stack-flow-space: var(--space-200);
+}
+
+.stack > * {
+    margin-block: 0;
+}
+
+.stack > * + * {
+    margin-block-start: var(--stack-node-space, var(--stack-flow-space));
+}
+
+/* for blocking inheritance within nested stacks */
+.stack--reset {
+    --stack-flow-space: var(--space-200);
+    --stack-node-space: initial;
+}
+
+/* stack-wide defaults */
+.stack--all--space-000 { --stack-flow-space: var(--space-000); }
+.stack--all--space-050 { --stack-flow-space: var(--space-050); }
+.stack--all--space-100 { --stack-flow-space: var(--space-100); }
+.stack--all--space-200 { --stack-flow-space: var(--space-200); }
+.stack--all--space-300 { --stack-flow-space: var(--space-300); }
+.stack--all--space-400 { --stack-flow-space: var(--space-400); }
+.stack--all--space-500 { --stack-flow-space: var(--space-500); }
+.stack--all--space-600 { --stack-flow-space: var(--space-600); }
+.stack--all--space-700 { --stack-flow-space: var(--space-700); }
+
+/* per-node overrides */
+.stack__node--space-000 { --stack-node-space: var(--space-000); }
+.stack__node--space-050 { --stack-node-space: var(--space-050); }
+.stack__node--space-100 { --stack-node-space: var(--space-100); }
+.stack__node--space-200 { --stack-node-space: var(--space-200); }
+.stack__node--space-300 { --stack-node-space: var(--space-300); }
+.stack__node--space-400 { --stack-node-space: var(--space-400); }
+.stack__node--space-500 { --stack-node-space: var(--space-500); }
+.stack__node--space-600 { --stack-node-space: var(--space-600); }
+.stack__node--space-700 { --stack-node-space: var(--space-700); }
