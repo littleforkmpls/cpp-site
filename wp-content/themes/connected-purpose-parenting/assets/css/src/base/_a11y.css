@@ -2,6 +2,16 @@
  title: Accessibility
  section: Base
 ---------------------------------------------------- */
+@media screen and (prefers-reduced-motion: reduce), (update: slow) {
+    *,
+    *::after,
+    *::before {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+    }
+}
 
 /* native focus ring */
 .wp-site-blocks *:focus {

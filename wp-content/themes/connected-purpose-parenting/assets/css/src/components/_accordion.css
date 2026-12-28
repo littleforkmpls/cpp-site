@@ -48,12 +48,6 @@
     transform: scaleY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .accordionItem__title .icon__vertical {
-        transition: none;
-    }
-}
-
 .accordionItem__content {
     padding-block-end: var(--wp--preset--spacing--40);
 }

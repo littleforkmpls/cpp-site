@@ -350,9 +350,3 @@ html.isScrollLocked {
     pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .siteNav *,
-    .siteNav *::after {
-        transition-duration: 0.01ms !important;
-    }
-}
