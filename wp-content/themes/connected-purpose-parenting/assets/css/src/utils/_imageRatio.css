@@ -1,0 +1,29 @@
+/* -------------------------------------------------
+ title: Image Ratio Helpers
+ section: Utilities
+---------------------------------------------------- */
+.has1x1Image { aspect-ratio: var(--ratio-1x1); }
+.has2x3Image { aspect-ratio: var(--ratio-2x3); }
+.has3x2Image { aspect-ratio: var(--ratio-3x2); }
+.has3x4Image { aspect-ratio: var(--ratio-3x4); }
+.has4x3Image { aspect-ratio: var(--ratio-4x3); }
+
+.has1x1Image,
+.has2x3Image,
+.has3x2Image,
+.has3x4Image,
+.has4x3Image {
+    overflow: hidden;
+    width: 100%;
+}
+
+.has1x1Image > img,
+.has2x3Image > img,
+.has3x2Image > img,
+.has3x4Image > img,
+.has4x3Image > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
