@@ -1,5 +1,5 @@
 # Build Artifacts
-wp-content/themes/connected-purpose-parenting/style.min.css
+wp-content/themes/connected-purpose-parenting/assets/css/dist/
 
 # Ignore specific files
 .env

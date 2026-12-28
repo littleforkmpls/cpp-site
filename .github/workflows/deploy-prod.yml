@@ -42,9 +42,9 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Minify Theme CSS
+      - name: Build Theme CSS
         working-directory: ${{ env.THEME_LOCAL_PATH }}
-        run: npx --yes lightningcss-cli@1.33.0 --minify style.css -o style.min.css
+        run: npx --yes lightningcss-cli@1.33.0 --bundle --minify --browserslist assets/css/src/main.css -o assets/css/dist/app.css
 
       - name: Deploy Theme
         uses: wpengine/github-action-wpe-site-deploy@v3
