@@ -76,3 +76,8 @@ mark {
     background-color: color-mix(in srgb, var(--wp--preset--color--accent-2) 35%, transparent);
     color: inherit;
 }
+
+/* page scroll lock state */
+html.isLocked {
+    overflow: hidden;
+}

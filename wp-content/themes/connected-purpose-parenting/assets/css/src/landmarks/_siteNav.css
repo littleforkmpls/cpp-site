@@ -340,10 +340,6 @@
     text-align: center;
 }
 
-html.isScrollLocked {
-    overflow: hidden;
-}
-
 /* editor: no clicking through */
 .editor-styles-wrapper .siteNav a,
 .editor-styles-wrapper .siteNav button {
