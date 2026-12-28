@@ -25,41 +25,45 @@
     blocks.registerBlockType('cpp/testimonial', {
         edit(props) {
             const { attributes, setAttributes } = props;
-            const blockProps = useBlockProps({ className: testimonialClass(attributes.quote) });
+            const blockProps = useBlockProps({ className: 'testimonials__slide' });
 
             return el(
-                'figure',
+                'div',
                 blockProps,
                 el(
-                    'blockquote',
-                    { className: 'testimonial__quote' },
-                    el(RichText, {
-                        tagName: 'p',
-                        value: attributes.quote,
-                        onChange: (quote) => setAttributes({ quote }),
-                        placeholder: 'Quote',
-                        allowedFormats: FORMATS,
-                    })
-                ),
-                el(
-                    'figcaption',
-                    { className: 'testimonial__cite' },
-                    el(RichText, {
-                        tagName: 'span',
-                        className: 'testimonial__name',
-                        value: attributes.name,
-                        onChange: (name) => setAttributes({ name }),
-                        placeholder: 'Name',
-                        allowedFormats: FORMATS,
-                    }),
-                    el(RichText, {
-                        tagName: 'span',
-                        className: 'testimonial__detail',
-                        value: attributes.detail,
-                        onChange: (detail) => setAttributes({ detail }),
-                        placeholder: 'Detail (optional)',
-                        allowedFormats: FORMATS,
-                    })
+                    'figure',
+                    { className: testimonialClass(attributes.quote) },
+                    el(
+                        'blockquote',
+                        { className: 'testimonial__quote' },
+                        el(RichText, {
+                            tagName: 'p',
+                            value: attributes.quote,
+                            onChange: (quote) => setAttributes({ quote }),
+                            placeholder: 'Quote',
+                            allowedFormats: FORMATS,
+                        })
+                    ),
+                    el(
+                        'figcaption',
+                        { className: 'testimonial__cite' },
+                        el(RichText, {
+                            tagName: 'span',
+                            className: 'testimonial__name',
+                            value: attributes.name,
+                            onChange: (name) => setAttributes({ name }),
+                            placeholder: 'Name',
+                            allowedFormats: FORMATS,
+                        }),
+                        el(RichText, {
+                            tagName: 'span',
+                            className: 'testimonial__detail',
+                            value: attributes.detail,
+                            onChange: (detail) => setAttributes({ detail }),
+                            placeholder: 'Detail (optional)',
+                            allowedFormats: FORMATS,
+                        })
+                    )
                 )
             );
         },

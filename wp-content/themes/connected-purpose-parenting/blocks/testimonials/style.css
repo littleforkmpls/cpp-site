@@ -52,6 +52,12 @@
     }
 }
 
+/* Each slide is one full-width cell; the grid lets the quote fill its height */
+.testimonials__slide {
+    display: grid;
+    flex: 0 0 100%;
+}
+
 /* Arrows: a 44px touch area */
 .testimonials__arrow {
     display: grid;
@@ -119,7 +125,6 @@
     --testimonial-size: var(--wp--preset--font-size--x-large);
 
     display: flex;
-    flex: 0 0 100%;
     flex-direction: column;
     justify-content: center;
     margin: 0;

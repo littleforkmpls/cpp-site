@@ -4,6 +4,8 @@
  * CPP Testimonial: one quote with a name and an optional detail line.
  * The type size follows the quote's length, so the slides even out.
  * Medium is the base size; short quotes get sizeLarge, long ones sizeSmall.
+ * It sits in a testimonials__slide wrapper (the slider's flex item), so the
+ * quote itself never knows it's in a slider.
  *
  * @package Connected_Purpose_Parenting
  */
@@ -38,24 +40,26 @@ if ($testimonial_length <= $testimonial_large_max) {
     $testimonial_classes[] = 'testimonial--sizeSmall';
 }
 ?>
-<figure <?php echo get_block_wrapper_attributes([
-    'class'                   => implode(' ', $testimonial_classes),
+<div <?php echo get_block_wrapper_attributes([
+    'class'                   => 'testimonials__slide',
     'role'                    => 'group',
     'aria-roledescription'    => 'slide',
     'data-testimonials-slide' => '',
 ]); ?>>
-    <blockquote class="testimonial__quote">
-        <p><?php echo $testimonial_quote; ?></p>
-    </blockquote>
+    <figure class="<?php echo esc_attr(implode(' ', $testimonial_classes)); ?>">
+        <blockquote class="testimonial__quote">
+            <p><?php echo $testimonial_quote; ?></p>
+        </blockquote>
 
-    <?php if ($testimonial_name !== '' || $testimonial_detail !== '') : ?>
-        <figcaption class="testimonial__cite">
-            <?php if ($testimonial_name !== '') : ?>
-                <span class="testimonial__name"><?php echo $testimonial_name; ?></span>
-            <?php endif; ?>
-            <?php if ($testimonial_detail !== '') : ?>
-                <span class="testimonial__detail"><?php echo $testimonial_detail; ?></span>
-            <?php endif; ?>
-        </figcaption>
-    <?php endif; ?>
-</figure>
+        <?php if ($testimonial_name !== '' || $testimonial_detail !== '') : ?>
+            <figcaption class="testimonial__cite">
+                <?php if ($testimonial_name !== '') : ?>
+                    <span class="testimonial__name"><?php echo $testimonial_name; ?></span>
+                <?php endif; ?>
+                <?php if ($testimonial_detail !== '') : ?>
+                    <span class="testimonial__detail"><?php echo $testimonial_detail; ?></span>
+                <?php endif; ?>
+            </figcaption>
+        <?php endif; ?>
+    </figure>
+</div>
