@@ -17,11 +17,27 @@
     width: 100%;
 }
 
+/* shortpixel can wrap images in <picture> */
+.has1x1Image > picture,
+.has2x3Image > picture,
+.has3x2Image > picture,
+.has3x4Image > picture,
+.has4x3Image > picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .has1x1Image > img,
 .has2x3Image > img,
 .has3x2Image > img,
 .has3x4Image > img,
-.has4x3Image > img {
+.has4x3Image > img,
+.has1x1Image > picture > img,
+.has2x3Image > picture > img,
+.has3x2Image > picture > img,
+.has3x4Image > picture > img,
+.has4x3Image > picture > img {
     display: block;
     width: 100%;
     height: 100%;
