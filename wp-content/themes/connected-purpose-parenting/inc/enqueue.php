@@ -20,7 +20,8 @@ add_action('after_setup_theme', static function (): void {
 });
 
 /**
- * The front end. Versioned by file time.
+ * The front end. Loads after WordPress's global styles (theme.json), which
+ * act as the baseline, so our classes win specificity ties. Versioned by file time.
  */
 add_action('wp_enqueue_scripts', static function (): void {
     $enqueue_path = get_parent_theme_file_path(CPP_APP_CSS);
@@ -32,7 +33,7 @@ add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_style(
         'connected-purpose-parenting-style',
         get_parent_theme_file_uri(CPP_APP_CSS),
-        [],
+        ['global-styles'],
         (string) filemtime($enqueue_path)
     );
 });
