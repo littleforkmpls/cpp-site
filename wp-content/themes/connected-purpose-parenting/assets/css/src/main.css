@@ -36,4 +36,5 @@
 
 /* Utils */
 @import "utils/_display.css";
+@import "utils/_imageRatio.css";
 @import "utils/_type.css";
