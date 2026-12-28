@@ -16,6 +16,7 @@
     text-wrap:          var(--txt-wrap, wrap);
     text-transform:     var(--txt-transform, none);
     max-width:          var(--txt-maxsize, none);
+    margin:             0; /* spacing comes from layouts like stack */
 }
 
 /* family */
@@ -74,6 +75,13 @@
 
 /* transform */
 .txt--uppercase { --txt-transform: uppercase; }
+
+/* on parent hover */
+@media (hover: hover) {
+    a:hover .txt--onParentHover-underline {
+        --txt-decoration: underline;
+    }
+}
 
 /* -------------------------------------------------
  title: Heading, Paragraph, & Title Presets

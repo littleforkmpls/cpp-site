@@ -1,12 +1,13 @@
 /* -------------------------------------------------
  title: Collection
  section: Layouts
----------------------------------------------------- */
 
+ notes: one column, two from 782px, three from 1101px
+---------------------------------------------------- */
 .collection {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+    gap: var(--space-500) var(--space-300);
 }
 
 @media (min-width: 782px) {
@@ -19,4 +20,17 @@
     .collection {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+}
+
+/* one item per row at every width (after the media queries so it wins) */
+.collection--1up {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* the whole item is one link */
+.collection__item__link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
 }

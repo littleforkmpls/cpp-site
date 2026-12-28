@@ -1,61 +1,28 @@
 /* -------------------------------------------------
  title: Card
  section: Components
+
+ notes: not a link on its own; a wrapper (like collection__item__link)
+ makes it one. the image ratio comes from an imageRatio helper on
+ card__media, and text from txt classes.
 ---------------------------------------------------- */
-
 .card {
-    --card-title: var(--wp--preset--font-size--x-large);
-}
-
-.card--layoutHorizontal {
-    --card-title: var(--wp--preset--font-size--xx-large);
-}
-
-.card__link {
     display: grid;
-    gap: var(--wp--preset--spacing--30);
-    color: inherit;
-    text-decoration: none;
-}
-
-.card__media {
-    aspect-ratio: 3 / 2;
-    overflow: hidden;
-    background-color: var(--wp--preset--color--accent-3);
-}
-
-.card__img {
-    display: block;
-    width: 100%;
+    align-content: start;
+    gap: var(--space-200);
     height: 100%;
-    object-fit: cover;
 }
 
-.card__body {
-    display: grid;
-    gap: 0.5rem;
+/* sand shows when there's no image */
+.card__media {
+    background-color: var(--color-brand-sand);
 }
 
-.card__meta {
-    font-size: var(--wp--preset--font-size--small);
-}
-
-.card__title {
-    margin: 0;
-    font-size: var(--card-title);
-    line-height: 1.25;
-}
-
-@media (hover: hover) {
-    .card__link:hover .card__title {
-        text-decoration: underline;
-    }
-}
-
+/* horizontal: image beside the content */
 @media (min-width: 782px) {
-    .card--layoutHorizontal .card__link {
+    .card--layoutHorizontal {
         grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-        gap: var(--wp--preset--spacing--60);
         align-items: center;
+        gap: var(--space-500);
     }
 }

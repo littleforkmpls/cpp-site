@@ -2,24 +2,30 @@
     const el = element.createElement;
     const { useBlockProps } = blockEditor;
 
-    // A stand-in card; the real cards come from render.php on the front end.
-    const card = (layout) => el(
-        'article',
-        { className: layout ? 'card card--layoutHorizontal' : 'card' },
+    // A stand-in item; the real ones come from render.php on the front end.
+    const item = (horizontal) => el(
+        'div',
+        { className: 'collection__item' },
         el(
             'div',
-            { className: 'card__link' },
-            el('div', { className: 'card__media' }),
+            { className: 'collection__item__link' },
             el(
                 'div',
-                { className: 'card__body' },
-                el('span', { className: 'card__meta' }, 'Date'),
-                el('h2', { className: 'card__title' }, 'Article Title')
+                { className: horizontal ? 'card card--layoutHorizontal' : 'card' },
+                el('div', { className: 'card__media has3x2Image' }),
+                el(
+                    'div',
+                    { className: 'card__content' },
+                    el(
+                        'div',
+                        { className: 'stack stack--all--space-100' },
+                        el('div', { className: 'stack__node' }, el('span', { className: 'txt txt--p2' }, 'Date')),
+                        el('div', { className: 'stack__node' }, el('h2', { className: horizontal ? 'txt txt--h2' : 'txt txt--h3' }, 'Article Title'))
+                    )
+                )
             )
         )
     );
-
-    const item = () => el('div', { className: 'collection__item' }, card());
 
     blocks.registerBlockType('cpp/articles', {
         edit() {
@@ -33,13 +39,9 @@
                     { className: 'section__inner' },
                     el(
                         'div',
-                        { className: 'articles' },
-                        el('div', { className: 'articles__lead' }, card('horizontal')),
-                        el(
-                            'div',
-                            { className: 'articles__bd' },
-                            el('div', { className: 'collection' }, item(), item(), item())
-                        )
+                        { className: 'stack stack--all--space-500' },
+                        el('div', { className: 'stack__node' }, el('div', { className: 'collection collection--1up' }, item(true))),
+                        el('div', { className: 'stack__node' }, el('div', { className: 'collection' }, item(), item(), item()))
                     )
                 )
             );
