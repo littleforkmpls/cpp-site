@@ -23,6 +23,7 @@ defined('ABSPATH') || exit;
         'inc/theme-patterns.php',
         'inc/theme-query-mods.php',
         'inc/theme-register-menus.php',
+        'inc/theme-security.php',
         'inc/theme-template-helpers.php',
     ];
 
